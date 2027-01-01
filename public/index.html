@@ -195,15 +195,33 @@ body:has(#stampMonth[open]){overflow:hidden}
 #calSummary div{flex:1}
 #calSummary div+div{border-left:1px solid #efdacf}
 #calSummary strong{display:block;font:700 21px system-ui;color:#853814}
+
+#stampOpen{background:#d7edff;color:#215378;padding:0 12px;min-height:40px}
+#stampOpen.checked{background:#e4efbe;color:#324522}
+#lessonRow{margin:0 0 14px;border-radius:16px;padding:5px 7px 5px 11px;background:#ebf6ff}
+#stampMonth #currentLesson{background:transparent;color:#20577d;text-align:left;font-size:13px;display:block;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#stampMonth #pick{background:white;color:#215378;min-height:38px;font:600 16px system-ui;padding:6px 9px;width:102px}
+#stampMonth #calDays button{display:grid;place-items:center;border-radius:50%;position:relative;width:min(85%,40px);min-width:0;min-height:0;aspect-ratio:1;background:#f5efea;color:#514943;font:600 14px system-ui}
+#stampMonth #calDays button.calHit{background:#e4efbe;color:#324522}
+#stampMonth #calDays button.lessonDue,#stampMonth .lessonDue{background:#b9dfff;color:#153e63}
+#stampMonth #calDays button[aria-pressed=true]:before{content:"";position:absolute;bottom:6%;width:4px;height:4px;border-radius:50%;background:currentColor}
+.calKey{gap:clamp(6px,2.6vw,14px);flex-wrap:wrap;margin:16px 0}
+.calKey span{gap:4px}
+#stampMonth .calNav{margin:10px 0}
+@media(max-width:355px){.calKey{font-size:11px}#stampMonth #pick{width:94px}#stampMonth #currentLesson{font-size:12px}}
+#stampMonth #lessonRow.lessonDone{background:#edf5d7}
+#stampMonth .lessonDone #currentLesson{color:#425e2e}
+#stampMonth #calDays button.calToday{outline:2px solid #ff8549;outline-offset:1px}
+#stampMonth #calDays button{padding:0}
 </style>
-<header><div><h1>每日英语两练</h1></div><select id=pick aria-label="选择课程"></select></header>
+<header><div><h1>每日英语两练</h1></div><button id="stampOpen" aria-haspopup="dialog" aria-controls="stampMonth"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg><span id="dayChip"></span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></header>
 <div id=notice></div><div class="stampLine"><div id=stats></div>
-<button id="stampOpen" aria-haspopup="dialog" aria-controls="stampMonth"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>打卡日历</button></div>
+</div>
 <dialog id="stampMonth" aria-labelledby="calTitle" lang="zh-CN">
-<div class="calRow"><div><div class="calOver">STUDY LOG</div><h2 id="calTitle">打卡日历</h2></div><button id="calClose" aria-label="关闭日历" autofocus><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+<div class="calRow"><div><div class="calOver">STUDY CALENDAR</div><h2 id="calTitle">学习日历</h2></div><button id="calClose" aria-label="关闭日历" autofocus><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
 <div class="calRow calNav"><strong id="calLabel" aria-live="polite"></strong><button id="calNow">本月</button><button id="calPrev" aria-label="上个月"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg></button><button id="calNext" aria-label="下个月"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></button></div>
-<div id="calDays"></div>
-<div class="calKey"><span><i class="calHit"></i>已打卡</span><span><i></i>未打卡</span><span><i class="calToday"></i>今天</span></div>
+<div class="calRow" id="lessonRow"><button id="currentLesson"></button><select id=pick aria-label="选择课程"></select></div><div id="calDays"></div>
+<div class="calKey"><span><i class="lessonDue"></i>待学习</span><span><i class="calHit"></i>已打卡</span><span><i></i>未打卡</span><span><i class="calToday"></i>今天</span></div>
 <div id="calSummary" aria-live="polite"></div></dialog><details id=more><summary>生词 · 错题 · 统计与备份</summary><div id=tools class=flex><button onclick="drawer('words')">生词本</button><button onclick="drawer('errors')">错题本</button><button onclick="drawer('report')">学习统计</button></div></details><div id=draw hidden></div><div id=queue></div><div id=panel><nav id=cards></nav><div id=archive></div><nav id=modes></nav><main id=app></main></div>
 <details class=plan><summary>一年开口计划　·　工作与生活各 1 组</summary>
 <p>第 1–3 月　学会预约、确认、问路、点餐。能用短句问答 4 轮。</p><p>第 4–6 月　解释原因、澄清误会、协商改期。尝试脱稿对话 2 分钟。</p><p>第 7–9 月　练习主持会议、反馈和处理投诉。尝试应对临时变化，坚持 3 分钟。</p><p>第 10–12 月　模拟从开会到出差的连续场景。目标是脱稿交流 5 分钟并确认下一步。</p><p>每天听一遍、分角色练一遍、换场景再说一遍。隔 1、3、7、14、30 天回看旧句，每周做一次脱稿练习。</p></details><p class=muted>学习记录和草稿仅存在当前浏览器。清除网站数据或切换设备后不会自动同步。</p>
@@ -211,8 +229,36 @@ body:has(#stampMonth[open]){overflow:hidden}
 (()=>{
  const modal=$('stampMonth'), ms=86400000
  let offset=0
+ // Day 01 is Friday, 1 January 2027. Weekend practice does not advance the course.
+ const first=Date.UTC(2027,0,1)/ms
+ const schedule=days.map((_,i)=>first+i+2*Math.floor((i+4)/5))
+ const courseAt=new Map(schedule.map((date,i)=>[date,i]))
+ function syncChip(){
+   const done=!!stamps()[today()]
+   $('dayChip').textContent=labelDay(day)
+   $('stampOpen').classList.toggle('checked',done)
+   $('stampOpen').setAttribute('aria-label',labelDay(day)+' · 选课与打卡日历')
+ }
+ new MutationObserver(syncChip).observe($('cards'),{childList:true})
+ new MutationObserver(syncChip).observe($('stats'),{childList:true})
+ syncChip()
+ function chooseLesson(i){
+   modal.close()
+   $('pick').value=String(i)
+   $('pick').onchange()
+ }
+ $('pick').addEventListener('change',()=>modal.close())
+ $('currentLesson').onclick=()=>chooseLesson(days.length-1)
+ $('calDays').onclick=e=>{
+   const lesson=e.target.closest('button[data-lesson]')
+   if(lesson)chooseLesson(Number(lesson.dataset.lesson))
+ }
  function drawMonth(){
    const now=today(), mark=stamps(), date=new Date(now*ms)
+   const latest=days.length-1
+   $('currentLesson').textContent=(mark[now]?'今日已打卡':new Date(now*ms).getUTCDay()%6===0?'周末复习':'今日待学')+' · '+(day===latest?days[latest].map(c=>c[0][0]).join(' / '):labelDay(latest))
+   $('lessonRow').classList.toggle('lessonDone',!!mark[now])
+   $('currentLesson').title=days[latest].map(c=>c[0][0]).join(' · ')
    date.setUTCDate(1)
    date.setUTCMonth(date.getUTCMonth()+offset)
    const start=date.getTime()/ms, y=date.getUTCFullYear(), m=date.getUTCMonth(), end=Date.UTC(y,m+1,1)/ms
@@ -225,7 +271,11 @@ body:has(#stampMonth[open]){overflow:hidden}
      const n=d-start+1,hit=d<=now&&mark[d]===true
      if(hit){count++;best=Math.max(best,++run)}else run=0
      const state=hit?'已打卡':d>now?'未到':'未打卡'
-     html+='<span role="img" aria-label="'+title+n+'日，'+(d===now?'今天，':'')+state+'" class="'+(hit?'calHit':d>now?'calFuture':'')+(d===now?' calToday':'')+'">'+n+'</span>'
+     const i=d===now?latest:courseAt.get(d), available=i!==undefined&&d<=now
+     const pending=d===now&&!hit
+     const cls=(hit?'calHit':d>now?'calFuture':pending?'lessonDue':'')+(d===now?' calToday':'')
+     const label=title+n+'日，'+(d===now?'今天，':'')+(available?labelDay(i)+'，':'')+(pending?'待学习':state)
+     html+=available?'<button type="button" data-lesson="'+i+'" aria-pressed="'+(day===i)+'" aria-label="'+label+'" class="'+cls+'">'+n+'</button>':'<span role="img" aria-label="'+label+'" class="'+cls+'">'+n+'</span>'
    }
    $('calDays').innerHTML=html
    $('calSummary').innerHTML=[[count,'当月打卡'],[best,'月内最长连续'],[Object.keys(mark).length,'累计打卡']].map(([n,label])=>'<div><strong>'+n+'<small style="font:12px system-ui"> 天</small></strong>'+label+'</div>').join('')
