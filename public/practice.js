@@ -104,7 +104,7 @@ function initDeck(){
 }
 function player(src,full=true){return `<aside><div class=deck id=deck><button id=playMain></button><div class=sound><input type=range id=wave step=0.01 aria-label="播放进度"><div><span id=elapsed></span><span id=duration></span></div></div></div><audio style="display:none" id=audio controls playsinline preload=metadata data-track="${src}"></audio><div id=mediaStatus class=muted aria-live=polite></div><div class=row><select id=speed aria-label="语速" onchange="rate=+this.value;sync()">${[.75,.9,1,1.1,1.25].map(v=>'<option value="'+v+'">'+v+'×</option>').join('')}</select>${full?'<button id=loop onclick="repeat=!repeat;sync()">循环播放</button>':''}${mode===0?'<button id=cn onclick="hide=!hide;sync()"></button>':''}</div></aside>`}
 function sync(){let a=$('audio');if(!a)return;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=rate;$('speed').value=rate;a.loop=mode!==2&&repeat;$('loop')?.classList.toggle('on',a.loop);$('app').classList.toggle('hide',mode===0&&hide);if($('cn'))$('cn').textContent=hide?'显示中文':'隐藏中文'}
-function render(){stopClip();if(!deviceDay(day)&&[0,4,5].includes(mode))preloadExamples().catch(()=>{});
+function render(){stopClip();if([0,4,5].includes(mode))preloadExamples().catch(()=>{});
  $('audio')?.pause();if(lastURL)URL.revokeObjectURL(lastURL);lastURL=null;$('app').className='';tabs()
  let [[tab,title,tip,ipa,stress,words,task],...lines]=card(),[e,c,x,y]=sentence()
  let order=currentIds().indexOf(index)+1;let out=mode===1?'<b>盲听 · '+(order?'第 '+order+' 组':'往期素材')+'</b>':'<b>'+(order?'0'+order:'往期')+'　'+(travel(day,index)?'旅游':'工作')+' · '+title+'</b>'
@@ -120,7 +120,7 @@ function render(){stopClip();if(!deviceDay(day)&&[0,4,5].includes(mode))preloadE
  if(mode===5)out+=writing()+(dictating?'':ex?moreButtons(line+3):clipButtons(line))
  $('app').innerHTML=out+'<footer id=grade></footer>';initDeck();sync();loadTrack();footer();if(mode===5){$('input').value=db.draft[did()]||'';$('input').oninput=()=>{db.draft[did()]=$('input').value;$('check').textContent='';save()}}
 }
-function reply(){stopClip();$('answer').hidden=false;if(deviceDay(day))return $('playMain').click();let a=$('audio');if(!a.src){$('mediaStatus').textContent='录音载入后请再点一次';return}a.currentTime=0;a.play().catch(()=>{$('answer').insertAdjacentHTML('afterbegin','<small>请点播放器重试</small>')})}
+function reply(){stopClip();$('answer').hidden=false;if(deviceDay(day)&&!aHasAudio())return $('playMain').click();let a=$('audio');if(!a.src){$('mediaStatus').textContent='录音载入后请再点一次';return}a.currentTime=0;a.play().catch(()=>{$('answer').insertAdjacentHTML('afterbegin','<small>请点播放器重试</small>')})}
 function writeAt(n,look=true,extra=false){dictating=false;mode=5;line=n;copy=look;ex=extra;render();$('panel').scrollIntoView()}
 const did=()=>[cid(),line,+ex,dictating?2:+copy].join('.'),target=()=>sentence()[ex?2:0]
 function writing(){
@@ -166,7 +166,7 @@ function loadTrack(){
  const a=$('audio'),d=day
  if(!a)return
  const id=a.dataset.track,msg=$('mediaStatus')
- if(deviceDay(d))return speechDeck(id)
+ 
  function use(){
  if(a!==$('audio'))return
  const encoded=packs[d][id]
@@ -178,6 +178,7 @@ function loadTrack(){
  }
  function fallback(){
  if(a!==$('audio'))return
+ if(deviceDay(d)){a.onerror=()=>speechDeck(id);a.src=id+'.mp3';a.load();sync();return}
  a.onerror=()=>{msg.innerHTML='录音加载失败 '+btn('重新加载','loadTrack()')}
  msg.textContent='';a.src=id+'.mp3?v=19';a.load();sync()
  }
@@ -203,7 +204,7 @@ function quizBody(answer){
  let [q,opts,ok,n]=question(),done=answer!==undefined
  return '<b>听力小测</b><p>'+q+'</p>'+opts.split('|').map((x,i)=>'<button class="testopt '+(done&&i===ok?'on':'')+'" '+(done?'disabled':'onclick="answerQuiz('+i+')"')+'>'+'ABC'[i]+'　'+x+'</button>').join('')+(done?'<p class="'+(answer===ok?'good':'bad')+'">'+(answer===ok?'答对了':'正确答案是 '+'ABC'[ok])+'</p>'+card()[n][0]+'<em>'+card()[n][1]+'</em>'+btn('再听一次','listenAgain()'):'')
 }
-function listenAgain(){quizOpen=false;$('qbox').innerHTML=btn('听完了，开始答题','openQuiz()');if(deviceDay(day)){stopClip();$('playMain').click();return}let a=$('audio');a.currentTime=0;a.play().catch(()=>{})}
+function listenAgain(){quizOpen=false;$('qbox').innerHTML=btn('听完了，开始答题','openQuiz()');if(deviceDay(day)&&!aHasAudio()){stopClip();$('playMain').click();return}let a=$('audio');a.currentTime=0;a.play().catch(()=>{})}
 function answerQuiz(i){
  let ok=question()[2]===i,k=cid(),j=logDay()
  if(db.answers[k]!==today()){j.heard++;if(ok)j.right++;db.answers[k]=today()}
@@ -231,12 +232,6 @@ function say(i,j,b,d=day,source=base(),extra=false){
  let was=b.classList.contains('on');stopClip();if(was)return
  $('audio')?.pause();let token=clipToken,id=extra?source+'-X'+i:source+'-'+('AB'[i%2])+(1+Math.floor(i/2))
  b.classList.add('on')
- if(deviceDay(d)){
-   const k=Number(source.split('-')[1])-1, rows=days[d][k].slice(1),variants=scenes[d*2+k]
-   const text=extra?(i>=3&&i<=10?rows[i-3][2]:variants[[0,1,2,11,12].indexOf(i)*2+1]):rows[i][0]
-   speakRows([[text,extra?0:i%2]],b,j)
-   return
- }
  function start(){
  if(token!==clipToken)return
  let code=extra?examplesAudio[source]?.[id]:packs[d]?.[id]
@@ -416,7 +411,14 @@ async function restoreFile(input){
 
 
 
-if(['#checkout','#shopping'].includes(location.hash)){day=0;index=1}else if(['#start1','#day1'].includes(location.hash))day=0
+function linkedLesson(){
+ const match=location.hash.match(/^#day(\d+)(-life)?$/i)
+ if(match&&days[Number(match[1])-1])return [Number(match[1])-1,match[2]?1:0]
+ if(['#checkout','#shopping'].includes(location.hash))return [0,1]
+ if(location.hash==='#start1')return [0,0]
+ return [dailyIndex(),0]
+}
+;[day,index]=linkedLesson()
 
 
 
@@ -445,6 +447,7 @@ function landscape(i){
 }
 function paintSky(){if($('cards').children.length)tabs()}
 
+function aHasAudio(){return !!$('audio')?.src&&!$('audio')?.error}
 function deviceDay(d){return d>=1&&d<=3}
 let speechJob=null
 function stopSpeech(){
@@ -504,4 +507,4 @@ function speechDeck(id){
 }
 paintSky();window.addEventListener('pageshow',paintSky);document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintSky();stats()}})
 initPlus();stats();render()
-window.addEventListener('hashchange',()=>go(0,['#checkout','#shopping'].includes(location.hash)?1:0,1,true))
+window.addEventListener('hashchange',()=>go(...linkedLesson(),1,true))
