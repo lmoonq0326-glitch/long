@@ -12,8 +12,8 @@ const labelDay=d=>'Day '+pad(d+1)
 const mainIds=d=>[0,1]
 const travel=(d,i)=>i===1
 const currentIds=()=>mainIds(day)
-const scenes=[["在酒店询问是否必须交押金。","Do we need to leave a deposit?","委婉向负责人建议放宽年限。","Would you be open to considering someone with less experience?","对方担心新人操作不熟，建议安排实操。","Could we ask them to do a practical test?","确认哪项技能可以上岗后再学。","Which skills could we teach them on the job?","换一种问法确认学历是否硬性要求。","Is a degree a must for this role?"],["餐厅账单好像多算了一杯茶。","I don't think we ordered a second pot of tea.","请收银员帮忙核对会员价。","Could you check whether the members' price has come up, please?","店员说优惠昨天结束了，请他核对仍挂着的标牌。","Would you mind checking the sign? It's still up.","帮朋友买礼物，想要不显示价格的小票。","Could I have a gift receipt for this, please?","换个说法询问屏幕上的价格是否已打折。","Is that the price before or after the discount?"],["改约牙医，周四下午方便。","Could I come in on Thursday afternoon instead?","客气地问面试官能否晚半小时开始。","Would you mind starting half an hour later?","周五都满了，问下周最早的空档。","What's the earliest slot you've got next week?","时间不变，改成电话面试。","Could we keep the time and do it by phone?","不直接提出日期，先问能否改期。","Is there any flexibility on the interview date?"],["在餐厅点一份酱汁分开放的沙拉。","Could I have the dressing on the side, please?","帮同事点一杯低咖啡因的美式。","Could you make hers a decaf Americano?","没有豆奶了，改喝不加奶的茶。","In that case, I'll have a black tea, please.","想要咖啡不那么浓。","Could you make that with just one shot?","换个自然的开头，点外带小拿铁。","I'll have a small latte to go, please."],["请酒店核对账单上的早餐费。","Could you check the breakfast charge on my bill?","提醒同事核对自己的加班时间。","Could you double-check your overtime before you leave?","登记簿也没签，问能否请主管确认。","Could my manager confirm it instead?","想知道更正何时生效。","When will the corrected hours show up?","委婉指出记录和实际不符。","I think there's a mistake on my timesheet."],["在火车上想坐安静车厢。","Is there a seat in the quiet coach?","为同事订两间相邻的房间。","Could you put my colleagues in adjoining rooms?","只能临街，问有没有高楼层。","Do you have anything on a higher floor?","房间没好，想先寄存行李。","Could I leave my bags here until the room's ready?","换个说法，强调自己睡眠浅。","I'm a light sleeper. Is there somewhere quieter?"],["在餐厅想先给孩子上餐。","Could you bring the children's meals out first?","向主持人建议先听一线同事的意见。","Would it make sense to hear from the lab team first?","主持人只给五分钟，提议只谈一个决定。","Let's just agree on the duties for now.","确认今天哪些事项需要表决。","Which items do we need to vote on today?","用更口语的方式建议从招聘开始。","Shall we start with recruitment?"],["进博物馆之前问背包能否带进去。","Can I take my rucksack inside?","替同行者问能否把外套带上飞机。","Could my friend keep her coat with her?","小包也放不下电脑，请对方稍等。","Could you give me a moment to rearrange my things?","需要转机，确认包能否直挂。","Will my bag go straight through to Edinburgh?","不说 on board，改问包能否随身留着。","Is it all right if I keep this bag with me?"]]
-const roles=[["人事负责人","研究组负责人"],["顾客","收银员"],["人事专员","应聘者"],["顾客","咖啡师"],["研究人员","人事专员"],["住客","酒店前台"],["人事负责人","会议主持人"],["旅客","登机口工作人员"]]
+const scenes=[["在酒店询问是否必须交押金。","Do we need to leave a deposit?","委婉向负责人建议放宽年限。","Would you be open to considering someone with less experience?","对方担心新人操作不熟，建议安排实操。","Could we ask them to do a practical test?","确认哪项技能可以上岗后再学。","Which skills could we teach them on the job?","换一种问法确认学历是否硬性要求。","Is a degree a must for this role?"],["餐厅账单好像多算了一杯茶。","I don't think we ordered a second pot of tea.","请收银员帮忙核对会员价。","Could you check whether the members' price has come up, please?","店员说优惠昨天结束了，请他核对仍挂着的标牌。","Would you mind checking the sign? It's still up.","帮朋友买礼物，想要不显示价格的小票。","Could I have a gift receipt for this, please?","换个说法询问屏幕上的价格是否已打折。","Is that the price before or after the discount?"],["请同事一起看报价，预计十分钟。","Could we find ten minutes to discuss the quote?","礼貌地请负责人一起审阅招聘启事。","Would you have time to look over the advert with me?","对方说没空，改问周四。","No worries. Would Thursday suit you better?","争取几分钟定下截止日期。","Can we set aside a few minutes to agree on a deadline?","不提时长，请对方挑时间讨论草稿。","When would be a good time to talk through the draft?"],["在餐厅点一份酱汁分开放的沙拉。","Could I have the dressing on the side, please?","帮同事点一杯低咖啡因的美式。","Could you make hers a decaf Americano?","没有豆奶了，改喝不加奶的茶。","In that case, I'll have a black tea, please.","想要咖啡不那么浓。","Could you make that with just one shot?","换个自然的开头，点外带小拿铁。","I'll have a small latte to go, please."],["确认是否还打算坐早班火车。","Are we still planning to take the early train?","请财务确认预算是否仍涵盖两个岗位。","Could you confirm whether both posts are still in the budget?","对方说只能招一人，追问优先招哪个岗位。","In that case, which role should we fill first?","确认是否还需要订会议室。","Do we still need to book a meeting room?","换个说法确认招聘人数。","Is the plan still to recruit two people?"],["在火车上想坐安静车厢。","Is there a seat in the quiet coach?","为同事订两间相邻的房间。","Could you put my colleagues in adjoining rooms?","只能临街，问有没有高楼层。","Do you have anything on a higher floor?","房间没好，想先寄存行李。","Could I leave my bags here until the room's ready?","换个说法，强调自己睡眠浅。","I'm a light sleeper. Is there somewhere quieter?"],["想听听朋友对旅行计划的意见。","Can I run our travel plans past you?","客气地请负责人点评方案。","Would you mind giving me your thoughts on my proposal?","对方没空听，改为发一份简短摘要。","Of course. I'll send you a short summary instead.","汇报前想核对几个数字。","Can I check a couple of figures with you?","换个说法请同事评价你的提议。","Could I get your take on what I'm proposing?"],["进博物馆之前问背包能否带进去。","Can I take my rucksack inside?","替同行者问能否把外套带上飞机。","Could my friend keep her coat with her?","小包也放不下电脑，请对方稍等。","Could you give me a moment to rearrange my things?","需要转机，确认包能否直挂。","Will my bag go straight through to Edinburgh?","不说 on board，改问包能否随身留着。","Is it all right if I keep this bag with me?"]]
+const roles=[["人事负责人","研究组负责人"],["顾客","收银员"],["人事负责人","实验室负责人"],["顾客","咖啡师"],["人事负责人","实验室负责人"],["住客","酒店前台"],["人事负责人","实验室负责人"],["旅客","登机口工作人员"]]
 let variation=0
 const examplesAudio={},pendingAudio={}
 function preloadExamples(id=base()){
@@ -22,7 +22,7 @@ function preloadExamples(id=base()){
  let el=document.createElement('script')
  el.onload=()=>{delete pendingAudio[id];examplesAudio[id]?resolve():reject()}
  el.onerror=()=>{delete pendingAudio[id];reject()}
- el.src='speak-'+id+'.js?v=19';document.head.appendChild(el)
+ el.src='speak-'+id+'.js?v=21';document.head.appendChild(el)
  })
  return pendingAudio[id]
 }
@@ -159,7 +159,7 @@ function bundle(d){
  const script=document.createElement('script')
  script.onload=()=>{delete waiting[d];packs[d]?ok():fail()}
  script.onerror=()=>{delete waiting[d];fail()}
- script.src='sounds'+d+'.js?v=19';document.head.appendChild(script)
+ script.src='sounds'+d+'.js?v=21';document.head.appendChild(script)
  })
 }
 function loadTrack(){
@@ -178,9 +178,9 @@ function loadTrack(){
  }
  function fallback(){
  if(a!==$('audio'))return
- if(deviceDay(d)){a.onerror=()=>speechDeck(id);a.src=id+'.mp3';a.load();sync();return}
+ if(deviceDay(d)){a.onerror=()=>speechDeck(id);a.src=id+'.mp3?v=21';a.load();sync();return}
  a.onerror=()=>{msg.innerHTML='录音加载失败 '+btn('重新加载','loadTrack()')}
- msg.textContent='';a.src=id+'.mp3?v=19';a.load();sync()
+ msg.textContent='';a.src=id+'.mp3?v=21';a.load();sync()
  }
  if(packs[d])use()
  else{msg.textContent='正在载入本课录音…';bundle(d).then(use).catch(fallback)}
@@ -235,7 +235,7 @@ function say(i,j,b,d=day,source=base(),extra=false){
  function start(){
  if(token!==clipToken)return
  let code=extra?examplesAudio[source]?.[id]:packs[d]?.[id]
- clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3')
+ clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=21')
  clip.preservesPitch=true;clip.playbackRate=j===3?.75:rate;clip.loop=j===1
  clip.onended=()=>{if(j===2){gapTimer=setTimeout(()=>{if(token===clipToken)clip.play().catch(stopClip)},Math.max(2200,clip.duration*1200))}else stopClip()}
  clip.onerror=()=>{stopClip();b.textContent='重试'}
@@ -440,8 +440,8 @@ function landscape(i){
  const art={
  '咖啡':'<path d="M32 26h65v33Q96 68 78 68H51Q33 68 32 49Z" fill="#fff6e5"/><path d="M94 32q35-5 10 21l-10 1" fill="none" stroke="#ffefe1" stroke-width="7"/><ellipse cx="64" cy="27" rx="32" ry="8" fill="#f4d5aa"/><ellipse cx="64" cy="27" rx="28" ry="6" fill="#986044"/><path d="M65 31Q41 21 65 25Q88 21 65 31" fill="white"/><path d="M53 17Q43 10 54 4M72 18Q60 10 72 3" fill="none" stroke="white" stroke-width="3"/><path d="M34 40q14 15 49 19l-3 9H51Q33 65 34 40" fill="#efab6d"/>',
  '入住':'<rect x="29" y="10" width="64" height="59" rx="6" fill="#fff5df"/><path d="M24 17L61 1l37 16" fill="#395769"/><path d="M38 23h12v12H38zm18 0h12v12H56zm18 0h12v12H74zM53 46h18v23H53z" fill="#699aa4"/><path d="M33 40h57l5 7H28Z" fill="#fb9365"/><rect x="82" y="44" width="26" height="25" rx="6" fill="#e77853"/><path d="M89 44v-9h11v9M89 50v13m11-13v13" fill="none" stroke="#804732" stroke-width="3"/>',
- '面试':'<rect x="24" y="12" width="77" height="55" rx="9" fill="#fffcf4"/><path d="M24 27V18q0-8 9-8h59q9 0 9 8v9" fill="#dc714b"/><path d="M41 4v14m43-14v14" stroke="#41455b" stroke-width="5"/><circle cx="48" cy="40" r="8" fill="#427374"/><path fill="#427374" d="M34 60q14-24 28 0Z"/><circle cx="91" cy="49" r="19" fill="#384f66"/><path d="M91 36v13l9 5" fill="none" stroke="white" stroke-width="3"/>',
- '考勤':'<rect x="45" y="9" width="55" height="58" rx="5" fill="#fffcf0"/><rect x="58" y="4" width="28" height="10" rx="4" fill="#7b6254"/><path d="M56 24h33M56 34h33M56 44h33" stroke="#83aaa6" stroke-width="4"/><circle cx="38" cy="47" r="21" fill="#44666a"/><path d="M38 34v14l-10 5" fill="none" stroke="white" stroke-width="3"/><path d="M78 55l7 7 21-26" fill="none" stroke="#63852b" stroke-width="6"/>'
+ '约时间':'<rect x="24" y="12" width="77" height="55" rx="9" fill="#fffcf4"/><path d="M24 27V18q0-8 9-8h59q9 0 9 8v9" fill="#dc714b"/><path d="M41 4v14m43-14v14" stroke="#41455b" stroke-width="5"/><circle cx="48" cy="40" r="8" fill="#427374"/><path fill="#427374" d="M34 60q14-24 28 0Z"/><circle cx="91" cy="49" r="19" fill="#384f66"/><path d="M91 36v13l9 5" fill="none" stroke="white" stroke-width="3"/>',
+ '预算':'<rect x="45" y="9" width="55" height="58" rx="5" fill="#fffcf0"/><rect x="58" y="4" width="28" height="10" rx="4" fill="#7b6254"/><path d="M56 24h33M56 34h33M56 44h33" stroke="#83aaa6" stroke-width="4"/><circle cx="38" cy="47" r="21" fill="#44666a"/><path d="M38 34v14l-10 5" fill="none" stroke="white" stroke-width="3"/><path d="M78 55l7 7 21-26" fill="none" stroke="#63852b" stroke-width="6"/>'
  }
  return '<svg class="scene" viewBox="0 0 124 72" aria-hidden="true"><ellipse cx="67" cy="68" rx="59" ry="3" fill="#3f324b" opacity=".1"/>'+(art[title]||(/购物|商店|买/.test(title)?store:/招聘|面试/.test(title)?interview:travel(day,i)?trip:meeting))+'</svg>'
 }
