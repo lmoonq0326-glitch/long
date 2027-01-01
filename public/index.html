@@ -164,9 +164,78 @@ button.on,#app>button.on,#grade .row button:last-child,.checkin,.clipbar button.
 #qbox button,.box,.pair,.clipbar button{background:#fff2e8;color:#884322;border-radius:14px}
 .choose{background:#f5efea}.choose button.on{color:#9d431d}
 @media(max-width:350px){#modes button{font-size:11px}#modes svg{width:36px;height:36px;padding:8px}}
-#cards{gap:12px;margin:12px 0}#cards button,#cards button.on{height:clamp(68px,18vw,84px);aspect-ratio:auto;border-radius:16px;overflow:hidden}#cards button .scene{width:62%;height:auto;max-height:95%;inset:auto 1px 5px auto}#cards button span{left:11px;top:50%;transform:translateY(-50%);font-size:17px}#cards button small{font-size:9px;margin-bottom:2px}#cards button.on:before{display:none}#cards button.on{box-shadow:0 0 0 2px #ff8549}#cards button:nth-child(2){background:linear-gradient(115deg,#d7edff,#a9d5fc)}@media(max-width:365px){#cards button .scene{width:57%}#cards button span{left:7px;font-size:16px}}@media(min-width:500px){#cards button .scene{width:54%;right:6%}#cards button span{left:9%}}</style>
+#cards{gap:12px;margin:12px 0}#cards button,#cards button.on{height:clamp(68px,18vw,84px);aspect-ratio:auto;border-radius:16px;overflow:hidden}#cards button .scene{width:62%;height:auto;max-height:95%;inset:auto 1px 5px auto}#cards button span{left:11px;top:50%;transform:translateY(-50%);font-size:17px}#cards button small{font-size:9px;margin-bottom:2px}#cards button.on:before{display:none}#cards button.on{box-shadow:0 0 0 2px #ff8549}#cards button:nth-child(2){background:linear-gradient(115deg,#d7edff,#a9d5fc)}@media(max-width:365px){#cards button .scene{width:57%}#cards button span{left:7px;font-size:16px}}@media(min-width:500px){#cards button .scene{width:54%;right:6%}#cards button span{left:9%}} 
+.stampLine{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0 3px;flex-wrap:wrap}
+.stampLine #stats{margin:0;gap:12px}
+#stampOpen,#stampMonth button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:#faf3ee;color:#784329;border-radius:24px;min-width:38px;min-height:38px;padding:0;font:600 14px system-ui}
+#stampOpen{padding:0 13px;background:white;color:var(--v);box-shadow:0 2px 9px #86421309}
+#stampMonth{max-width:none;width:min(410px,94vw);padding:clamp(14px,4vw,22px);border:0;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 16px 60px #3d271f24;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}
+#stampMonth::backdrop{background:#30231e55;backdrop-filter:blur(3px)}
+body:has(#stampMonth[open]){overflow:hidden}
+#stampMonth .calRow{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#stampMonth h2{font:700 21px system-ui;margin:0}
+#stampMonth .calOver{color:var(--v);font:700 10px system-ui;letter-spacing:2px;margin-bottom:3px}
+#stampMonth .calNav{margin:18px 0 13px}
+#stampMonth .calNav strong{font-size:18px;margin-right:auto}
+#stampMonth button:disabled{opacity:.35;cursor:default}
+#stampMonth button#calNow{font-size:13px;background:none;padding:0 6px}
+#calDays{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;text-align:center;align-items:center;justify-items:center}
+#calDays b{font-size:12px;color:#726963;font-weight:500}
+#calDays span,.calKey i{display:grid;place-items:center;border-radius:50%;position:relative;background:#f5efea;color:#514943}
+#calDays span{width:min(85%,40px);aspect-ratio:1;font-weight:600}
+#stampMonth .calFuture{background:none;color:#968e89;font-weight:400}
+#stampMonth .calHit{background:#e4efbe;color:#324522}
+#stampMonth .calHit:after{content:'✓';position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:15px;height:15px;background:#425e2e;color:white;border:1.5px solid white;border-radius:50%;font:700 11px/1 system-ui}
+#stampMonth .calToday{outline:2px solid #ff8549;outline-offset:1px}
+.calKey{display:flex;gap:14px;justify-content:center;align-items:center;margin:20px 0 16px;font-size:12px;color:#685f59}
+.calKey span{display:flex;align-items:center;gap:6px}
+.calKey i{width:13px;height:13px}
+#stampMonth .calKey .calHit:after{inset:0;border:0;width:13px;height:13px;font-size:10px}
+#calSummary{display:flex;text-align:center;border-radius:18px;background:#fff3e9;padding:12px 0;color:#77513e;font-size:12px}
+#calSummary div{flex:1}
+#calSummary div+div{border-left:1px solid #efdacf}
+#calSummary strong{display:block;font:700 21px system-ui;color:#853814}
+</style>
 <header><div><h1>每日英语两练</h1></div><select id=pick aria-label="选择课程"></select></header>
-<div id=notice></div><div id=stats></div><details id=more><summary>生词 · 错题 · 统计与备份</summary><div id=tools class=flex><button onclick="drawer('words')">生词本</button><button onclick="drawer('errors')">错题本</button><button onclick="drawer('report')">学习统计</button></div></details><div id=draw hidden></div><div id=queue></div><div id=panel><nav id=cards></nav><div id=archive></div><nav id=modes></nav><main id=app></main></div>
+<div id=notice></div><div class="stampLine"><div id=stats></div>
+<button id="stampOpen" aria-haspopup="dialog" aria-controls="stampMonth"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>打卡日历</button></div>
+<dialog id="stampMonth" aria-labelledby="calTitle" lang="zh-CN">
+<div class="calRow"><div><div class="calOver">STUDY LOG</div><h2 id="calTitle">打卡日历</h2></div><button id="calClose" aria-label="关闭日历" autofocus><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+<div class="calRow calNav"><strong id="calLabel" aria-live="polite"></strong><button id="calNow">本月</button><button id="calPrev" aria-label="上个月"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg></button><button id="calNext" aria-label="下个月"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></button></div>
+<div id="calDays"></div>
+<div class="calKey"><span><i class="calHit"></i>已打卡</span><span><i></i>未打卡</span><span><i class="calToday"></i>今天</span></div>
+<div id="calSummary" aria-live="polite"></div></dialog><details id=more><summary>生词 · 错题 · 统计与备份</summary><div id=tools class=flex><button onclick="drawer('words')">生词本</button><button onclick="drawer('errors')">错题本</button><button onclick="drawer('report')">学习统计</button></div></details><div id=draw hidden></div><div id=queue></div><div id=panel><nav id=cards></nav><div id=archive></div><nav id=modes></nav><main id=app></main></div>
 <details class=plan><summary>一年开口计划　·　工作与生活各 1 组</summary>
 <p>第 1–3 月　学会预约、确认、问路、点餐。能用短句问答 4 轮。</p><p>第 4–6 月　解释原因、澄清误会、协商改期。尝试脱稿对话 2 分钟。</p><p>第 7–9 月　练习主持会议、反馈和处理投诉。尝试应对临时变化，坚持 3 分钟。</p><p>第 10–12 月　模拟从开会到出差的连续场景。目标是脱稿交流 5 分钟并确认下一步。</p><p>每天听一遍、分角色练一遍、换场景再说一遍。隔 1、3、7、14、30 天回看旧句，每周做一次脱稿练习。</p></details><p class=muted>学习记录和草稿仅存在当前浏览器。清除网站数据或切换设备后不会自动同步。</p>
-<div id=finishDay aria-live=polite></div><script src="course.js?v=20"></script><script src="quiz.js?v=20"></script><script src="practice.js?v=20"></script></html>
+<div id=finishDay aria-live=polite></div><script src="course.js?v=20"></script><script src="quiz.js?v=20"></script><script src="practice.js?v=20"></script><script>
+(()=>{
+ const modal=$('stampMonth'), ms=86400000
+ let offset=0
+ function drawMonth(){
+   const now=today(), mark=stamps(), date=new Date(now*ms)
+   date.setUTCDate(1)
+   date.setUTCMonth(date.getUTCMonth()+offset)
+   const start=date.getTime()/ms, y=date.getUTCFullYear(), m=date.getUTCMonth(), end=Date.UTC(y,m+1,1)/ms
+   const title=y+'年'+(m+1)+'月'
+   $('calLabel').textContent=title
+   $('calNext').disabled=$('calNow').disabled=offset===0
+   let html=[...'一二三四五六日'].map(s=>'<b>'+s+'</b>').join('')+'<div></div>'.repeat((date.getUTCDay()+6)%7)
+   let count=0,run=0,best=0
+   for(let d=start;d<end;d++){
+     const n=d-start+1,hit=d<=now&&mark[d]===true
+     if(hit){count++;best=Math.max(best,++run)}else run=0
+     const state=hit?'已打卡':d>now?'未到':'未打卡'
+     html+='<span role="img" aria-label="'+title+n+'日，'+(d===now?'今天，':'')+state+'" class="'+(hit?'calHit':d>now?'calFuture':'')+(d===now?' calToday':'')+'">'+n+'</span>'
+   }
+   $('calDays').innerHTML=html
+   $('calSummary').innerHTML=[[count,'当月打卡'],[best,'月内最长连续'],[Object.keys(mark).length,'累计打卡']].map(([n,label])=>'<div><strong>'+n+'<small style="font:12px system-ui"> 天</small></strong>'+label+'</div>').join('')
+ }
+ $('stampOpen').onclick=()=>{offset=0;drawMonth();modal.showModal()}
+ $('calPrev').onclick=()=>{offset--;drawMonth()}
+ $('calNext').onclick=()=>{if(offset<0)offset++;drawMonth()}
+ $('calNow').onclick=()=>{offset=0;drawMonth()}
+ $('calClose').onclick=()=>modal.close()
+ modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&modal.open)drawMonth()})
+})()
+</script></html>
