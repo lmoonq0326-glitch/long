@@ -12,8 +12,8 @@ const labelDay=d=>'Day '+pad(d+1)
 const mainIds=d=>[0,1]
 const travel=(d,i)=>i===1
 const currentIds=()=>mainIds(day)
-const scenes=[["在活动中表示之前没聊过","I don't think we've spoken before.","向前辈礼貌确认是否见过","Have we met at one of these events before?","对方提醒你曾经见过，接话","Oh, of course! We met in June.","请同事介绍你认识团队","Could you introduce me to the team?","换个方式主动介绍自己","Hi, I'm Emma. I work upstairs."],["寻找生日礼物","I'm looking for a birthday present.","请店员帮忙找一件得体的外套","Could you help me find a smart jacket?","米色没货，改试灰色","That's fine. Could I try the grey one?","想试穿后再决定","Could I try this on before I decide?","换个说法描述上班穿的薄衣服","I'd like something light to wear to work."],["询问酒店还有什么服务","What else does the hotel offer?","礼貌请负责人介绍职责","Could you tell me a bit about your role?","对方不负责培训，问该找谁","Who should I speak to about training, then?","询问要带什么","Is there anything I need to bring?","换种方式询问团队还负责什么","What else is your team responsible for?"],["想找安静的学习地点","I'm looking for a quiet place to study.","请店员推荐适合长时间走路的鞋","Could you recommend a pair for long walks?","门店缺货，问能否代订","Could you order them for me, then?","确认有没有黑色","Do you have these in black?","换种方式描述能穿一整天的鞋","I need shoes I can wear all day."],["请服务员抽空核对账单","Have you got a minute to check the bill?","礼貌询问领导现在能否聊聊","Would now be a good time to talk?","对方没空，提出稍后再来","No problem. Shall I come back later?","请对方核对预订","Could you check my booking for me?","换个说法问能否简短聊聊","Can we have a quick word?"],["想修改预订","I'd like to change my booking, please.","礼貌请店员帮忙退货","Could you help me with a return?","不能退款，改问能否开购物抵用凭证","Could I have a credit note, then?","想换另一款","Can I exchange these for a different style?","换个说法询问能否退货退款","Can I bring these back for a refund?"],["邀请朋友周五吃晚饭","Could you join us for dinner on Friday?","礼貌请领导明天抽出十分钟","Would you be able to spare ten minutes tomorrow?","对方周五没空，改问周一","Would Monday suit you better?","邀请对方周五主持会议","Could you chair the meeting on Friday?","换个说法约周五简短聊聊","Are you free for a quick chat on Friday?"],["要一个靠窗座位","Could I have a window seat, please?","请店员把自己那杯做成小杯","Could you make mine a small one, please?","拿铁没了，改点馥芮白","A flat white would be lovely, thanks.","想要收据","Could I have a receipt, please?","换个说法点拿铁","I'd like a latte, please."]]
-const roles=[["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","咖啡师"]]
+const scenes=[["在活动中表示之前没聊过","I don't think we've spoken before.","向前辈礼貌确认是否见过","Have we met at one of these events before?","对方提醒你曾经见过，接话","Oh, of course! We met in June.","请同事介绍你认识团队","Could you introduce me to the team?","换个方式主动介绍自己","Hi, I'm Emma. I work upstairs."],["寻找生日礼物","I'm looking for a birthday present.","请店员帮忙找一件得体的外套","Could you help me find a smart jacket?","米色没货，改试灰色","That's fine. Could I try the grey one?","想试穿后再决定","Could I try this on before I decide?","换个说法描述上班穿的薄衣服","I'd like something light to wear to work."],["询问酒店还有什么服务","What else does the hotel offer?","礼貌请负责人介绍职责","Could you tell me a bit about your role?","对方不负责培训，问该找谁","Who should I speak to about training, then?","询问要带什么","Is there anything I need to bring?","换种方式询问团队还负责什么","What else is your team responsible for?"],["想找安静的学习地点","I'm looking for a quiet place to study.","请店员推荐适合长时间走路的鞋","Could you recommend a pair for long walks?","门店缺货，问能否代订","Could you order them for me, then?","确认有没有黑色","Do you have these in black?","换种方式描述能穿一整天的鞋","I need shoes I can wear all day."],["请服务员抽空核对账单","Have you got a minute to check the bill?","礼貌询问领导现在能否聊聊","Would now be a good time to talk?","对方没空，提出稍后再来","No problem. Shall I come back later?","请对方核对预订","Could you check my booking for me?","换个说法问能否简短聊聊","Can we have a quick word?"],["想修改预订","I'd like to change my booking, please.","礼貌请店员帮忙退货","Could you help me with a return?","不能退款，改问能否开购物抵用凭证","Could I have a credit note, then?","想换另一款","Can I exchange these for a different style?","换个说法询问能否退货退款","Can I bring these back for a refund?"],["邀请朋友周五吃晚饭","Could you join us for dinner on Friday?","礼貌请领导明天抽出十分钟","Would you be able to spare ten minutes tomorrow?","对方周五没空，改问周一","Would Monday suit you better?","邀请对方周五主持会议","Could you chair the meeting on Friday?","换个说法约周五简短聊聊","Are you free for a quick chat on Friday?"],["要一个靠窗座位","Could I have a window seat, please?","请店员把自己那杯做成小杯","Could you make mine a small one, please?","拿铁没了，改点馥芮白","A flat white would be lovely, thanks.","想要收据","Could I have a receipt, please?","换个说法点拿铁","I'd like a latte, please."],["搬行李时请人搭把手","Could you help me lift this suitcase?","请负责人抽空看名单","Would you have a moment to look at the list?","对方现在没空，另约时间","No problem. Would this afternoon work better?","请同事教你导出名单","Could you show me how to export the list?","委婉地请对方复核","Would you mind checking these names for me?"],["在咖啡店想坐外面","Could we sit outside, please?","带着孩子，礼貌问服务员要儿童椅","Would it be possible to get a high chair?","没有空位，问要等多久","How long would we have to wait?","想订周五晚上的桌位","I'd like to book a table for Friday evening.","换种方式问有没有两人座","Have you got a table for two?"]]
+const roles=[["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","咖啡师"],["艾玛 · 人事同事","本 · 培训协调员"],["顾客","服务员"]]
 let variation=0
 const examplesAudio={},pendingAudio={}
 function preloadExamples(id=base()){
@@ -22,7 +22,7 @@ function preloadExamples(id=base()){
  let el=document.createElement('script')
  el.onload=()=>{delete pendingAudio[id];examplesAudio[id]?resolve():reject()}
  el.onerror=()=>{delete pendingAudio[id];reject()}
- el.src='speak-'+id+'.js?v=six27a';document.head.appendChild(el)
+ el.src='speak-'+id+'.js?v=janweek1';document.head.appendChild(el)
  })
  return pendingAudio[id]
 }
@@ -66,14 +66,14 @@ function grade(l){
  let h=db.history[t]??=[];if(!h.includes(k))h.push(k)
  save();stats();footer();tabs()
 }
-function footer(){
+function footer(){if(mode>=6)return;
  let r=db.levels[cid()]
  $('grade').innerHTML='<details><summary>掌握程度 · '+(r?levels[r.level]:'自评可选')+'</summary><div class=flex>'+levels.map((l,i)=>btn(l,'grade('+i+')',r?.level===i)).join('')+'</div><small>仅用于安排复习</small></details><div class=row>'+btn(queue?'下一组复习':currentIds().at(-1)===index?'回到第一组':'下一组 →','nextCard()')+'</div>'
 }
 function nextCard(){if(queue&&due().length){let [d,i]=due()[0].split('-').map(Number);go(d,i,3)}else go(day,currentIds()[(currentIds().indexOf(index)+1)%currentIds().length],1)}
 function btn(t,act,on=false){return `<button class="${on?'on':''}" onclick="${act}">${t}</button>`}
 function reveal(t,label='显示参考英文'){return '<details class=box><summary>'+label+'</summary><p lang=en-GB>'+t+'</p></details>'}
-function tabs(){
+function tabs(){if(mode>=6)return reviewTabs();
  $('pick').value=day
  const tabBtn=i=>btn(landscape(i)+'<span><small>'+(travel(day,i)?'LIFE':'WORK')+'</small>'+days[day][i][0][0]+'</span>','go('+day+','+i+',1,true)',i===index)
  $('cards').innerHTML=currentIds().map(tabBtn).join('')
@@ -81,7 +81,7 @@ function tabs(){
  $('archive').innerHTML=extra.length?'<details '+(extra.includes(index)?'open':'')+'><summary>往期素材 · 按需复习</summary>'+extra.map(tabBtn).join('')+'</details>':''
  $('modes').innerHTML=[1,0,2,3,4,5].map(i=>btn(icon(['M12 6Q6 3 2 5v14q4-2 10 1 5-3 10-1V5q-5-2-10 1v14','M3 16v-4a9 9 0 0 1 18 0v4M3 12h4v8H3zM17 12h4v8h-4z','M3 4h14v10H8l-5 4zM17 9h4v12l-4-3h-6v-4','M3 7h17l-4-4M21 17H4l4 4','M3 4h7v7H3zM14 13h7v7h-7zM14 4h7v5M3 15v5h7','M3 21l1-6L17 2l5 5-13 13zM14 5l5 5M4 15l5 5'][i])+modes[i],'switchMode('+i+')',mode===i)).join('')
 }
-function go(d,i,m,stay=false){compareMode=false;dictating=false;quizOpen=false;day=d;index=i;variation=(today()+day+i)%(mainIds(d).includes(i)?5:3);mode=m;line=round=0;ex=false;render();if(!stay)$('panel').scrollIntoView()}
+function go(d,i,m,stay=false){if(d!==day||index!==i||mode!==m)reviewStep=0;history.replaceState(null,'',m>=6?'#review0'+m+(i?'-life':''):'#day'+pad(d+1)+(i?'-life':''));compareMode=false;dictating=false;quizOpen=false;day=d;index=i;variation=(today()+day+i)%(mainIds(d).includes(i)?5:3);mode=m;line=round=0;ex=false;render();if(!stay)$('panel').scrollIntoView()}
 function switchMode(m){compareMode=false;dictating=false;quizOpen=false;mode=m;round=line=0;ex=false;render()}
 function step(n){line=(n+12)%12;render();}
 function pager(){return '<div class=row>'+btn('上一句','step(line-1)')+'<b>'+(line+1)+' / 12 · '+(line%2?'B':'A')+'</b>'+btn('下一句','step(line+1)')+'</div>'}
@@ -104,8 +104,9 @@ function initDeck(){
 }
 function player(src,full=true){return `<aside><div class=deck id=deck><button id=playMain></button><div class=sound><input type=range id=wave step=0.01 aria-label="播放进度"><div><span id=elapsed></span><span id=duration></span></div></div></div><audio style="display:none" id=audio controls playsinline preload=metadata data-track="${src}"></audio><small style="display:block;color:#43552c;margin:4px 0">英音 · A1 女声 / B2 男声</small><div id=mediaStatus class=muted aria-live=polite></div><div class=row><select id=speed aria-label="语速" onchange="rate=+this.value;sync()">${[.75,.9,1,1.1,1.25].map(v=>'<option value="'+v+'">'+v+'×</option>').join('')}</select>${full?'<button id=loop onclick="repeat=!repeat;sync()">循环播放</button>':''}${mode===0?'<button id=cn onclick="hide=!hide;sync()"></button>':''}</div></aside>`}
 function sync(){let a=$('audio');if(!a)return;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=rate;$('speed').value=rate;a.loop=mode!==2&&repeat;$('loop')?.classList.toggle('on',a.loop);$('app').classList.toggle('hide',mode===0&&hide);if($('cn'))$('cn').textContent=hide?'显示中文':'隐藏中文'}
-function render(){stopClip();if([0,4,5].includes(mode))preloadExamples().catch(()=>{});
+function render(){stopClip();document.querySelectorAll("#app audio").forEach(a=>a.pause());if([0,4,5].includes(mode))preloadExamples().catch(()=>{});
  $('audio')?.pause();if(lastURL)URL.revokeObjectURL(lastURL);lastURL=null;$('app').className='';tabs()
+ if(mode>=6)return showReview();
  let [[tab,title,tip,ipa,stress,words,task],...lines]=card(),focus=[0,0,4,0,0,0,0,0][day*2+index]||0,[e,c,x,y]=sentence()
  let order=currentIds().indexOf(index)+1;let out=mode===1?'<b>盲听 · '+(order?'第 '+order+' 组':'往期素材')+'</b>':'<b>'+(order?'0'+order:'往期')+'　'+(travel(day,index)?'旅游':'工作')+' · '+title+'</b>'
  const people=roles[day*2+index]
@@ -146,7 +147,7 @@ function verify(){
  else{db.passed[[cid(),line,+ex].join('.')]=true;save();stats();res.innerHTML='<p class=good>✓ 拼写正确！试着不看文字再说一遍。</p>'+btn(copy?'挑战默写':'下一句','copy?writeAt(line,false,ex):step(line+1)')}
 }
 $('pick').innerHTML=days.map((d,i)=>'<option value="'+i+'">'+labelDay(i)+'</option>').reverse().join('')
-$('pick').onchange=()=>{queue=false;stats();go(+$('pick').value,0,1,true)}
+$('pick').onchange=()=>{queue=false;stats();selectSlot(+$('pick').value)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){stats();tabs();footer()}})
 
 
@@ -159,7 +160,7 @@ function bundle(d){
  const script=document.createElement('script')
  script.onload=()=>{delete waiting[d];packs[d]?ok():fail()}
  script.onerror=()=>{delete waiting[d];fail()}
- script.src='sounds'+d+'.js?v=six27a';document.head.appendChild(script)
+ script.src='sounds'+d+'.js?v=janweek1';document.head.appendChild(script)
  })
 }
 function loadTrack(){
@@ -180,7 +181,7 @@ function loadTrack(){
  if(a!==$('audio'))return
  
  a.onerror=()=>{msg.innerHTML='录音加载失败 '+btn('重新加载','loadTrack()')}
- msg.textContent='';a.src=id+'.mp3?v=six27a';a.load();sync()
+ msg.textContent='';a.src=id+'.mp3?v=janweek1';a.load();sync()
  }
  if(packs[d])use()
  else{msg.textContent='正在载入本课录音…';bundle(d).then(use).catch(fallback)}
@@ -235,7 +236,7 @@ function say(i,j,b,d=day,source=base(),extra=false){
  function start(){
  if(token!==clipToken)return
  let code=extra?examplesAudio[source]?.[id]:packs[d]?.[id]
- clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=six27a')
+ clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=janweek1')
  clip.preservesPitch=true;clip.playbackRate=j===3?.75:rate;clip.loop=j===1
  clip.onended=()=>{if(j===2){gapTimer=setTimeout(()=>{if(token===clipToken)clip.play().catch(stopClip)},Math.max(2200,clip.duration*1200))}else stopClip()}
  clip.onerror=()=>{stopClip();b.textContent='重试'}
@@ -354,6 +355,7 @@ async function restoreFile(input){
  clean[field]=obj
  }
  if(!confirm('恢复备份中的 '+Object.keys(clean.levels).length+' 组学习记录？将替换当前进度。'))return
+ if(d.week1&&Object.entries(d.week1).every(([k,v])=>/^[0-4]-[01]$/.test(k)&&[0,1,2].includes(v)))clean.week1=d.week1
  if(d.stamps){if(!Object.entries(d.stamps).every(([k,v])=>/^\d+$/.test(k)&&v===true))throw Error();clean.stamps=d.stamps}
  localStorage.setItem(key,JSON.stringify(clean));location.reload()
  }catch{$('restoreMsg').textContent='无法恢复。请确认文件为本网站导出的 JSON 且课程版本兼容。'}
@@ -411,14 +413,53 @@ async function restoreFile(input){
 
 
 
+const weekReview=[[["和外部门来访的同事打招呼，介绍自己。","Hi, I'm Emma from HR. I don't think we've met."],["说明你负责新员工培训。","I organise training for new staff."],["确认他是不是来参加培训的。","Are you here for the training session?"],["对方想见培训老师，问他两点是否方便。","Would two o’clock work for you?"],["请他帮忙确认参会名单。","Could you help me check the list of names?"]],[["想试穿橱窗里的外套。","Could I try on the coat in the window?"],["问有没有蓝色的，英国码十号。","Have you got this in blue in a size ten?"],["说明袖子有点长。","The sleeves are a bit too long for me."],["问价格以及能否退货。","How much is it, and can I bring it back?"],["试了小一号，决定买这件。","This one fits much better. I'll take it."]]]
+let reviewStep=0
+const reviewName=m=>m===6?'综合迁移':'脱稿自测'
+function defaultChoice(){let n=today()-lessonDates[0];return n===5||n===6?[4,0,n+1]:[dailyIndex(),0,1]}
+function selectSlot(i){if(i<0)go(4,0,-i,true);else go(i,0,1,true)}
+for(let m of [6,7])$('pick').add(new Option('1月'+m+'日 · '+reviewName(m),-m))
+function reviewTabs(){
+ $('pick').value=-mode
+ $('cards').innerHTML=(mode===6?['接待','外套']:['入职','购物']).map((t,i)=>btn(landscape(i,i?'购物':'初识')+'<span><small>'+(i?'LIFE':'WORK')+'</small>'+t+'</span>','go(4,'+i+','+mode+',true)',index===i)).join('')
+ $('archive').innerHTML=''
+ $('modes').innerHTML=''
+}
+function reviewNext(i){reviewStep=i;render()}
+function rateTest(d,l){
+ let k=d+'-'+index
+ db.week1??={};db.week1[k]=l
+ let map=index?[0,1,2,0,3]:[0,1,2,3,4],keyId=map[d]+'-'+index
+ const low=Math.min(...map.map((v,j)=>v===map[d]?(db.week1[j+'-'+index]??2):2))
+ if(low<2)db.levels[keyId]={level:low,start:today(),next:Math.max(today()+1,lessonDates[0]+7),week1:true}
+ else if(db.levels[keyId]?.week1)delete db.levels[keyId]
+ save();stats();showReview()
+}
+function showReview(){
+ const topics=index?['询问外套的颜色和尺码','试穿并说明是否合身','问清退货条件','选好外套并付款','到咖啡店点单，确认取餐地点']:['向新员工介绍自己','说明部门职责','确认培训时间，解决日程冲突','邀请对方参加反馈会','主动提出帮助，核实培训名单']
+ const r=weekReview[index][reviewStep]
+ let h='<b>1 月 '+mode+' 日 · '+reviewName(mode)+'</b><h3>'+(mode===6?(index?'选购一件外套':'接待外部门同事'):(index?'买完外套，再点杯咖啡':'接待一名新员工'))+'</h3>'
+ if(mode===6){
+ h+='<p class=muted>先自己说，再听参考。意思说清就好。</p><div class=row>'+btn('上一题','reviewNext('+Math.max(0,reviewStep-1)+')')+'<b>'+(reviewStep+1)+' / 5</b>'+btn(reviewStep===4?'再练一次':'下一题','reviewNext('+((reviewStep+1)%5)+')')+'</div><div class=box>'+r[0]+'</div><details class=box><summary>说完再看 · 参考与英音</summary><p lang=en-GB>'+r[1]+'</p><audio style="width:100%" controls preload="none" src="Review01-'+(index*5+reviewStep)+'.mp3"></audio></details>'
+ }else{
+ h+='<p>根据以下任务连贯说一遍，先不看英文。</p><ol>'+topics.map(t=>'<li style="margin-bottom:9px">'+t+'</li>').join('')+'</ol><details id=testScores><summary>说完了，逐项自评</summary><p class=muted>需要提示或暂时不会的内容会进入下周复习。</p>'+topics.map((t,i)=>{return '<div class=box>'+t+'<div class=flex>'+['独立表达','需要提示','暂时不会'].map((s,j)=>btn(s,'rateTest('+i+','+(2-j)+')',db.week1?.[i+'-'+index]===2-j)).join('')+'</div>'}).join('')+'</details>'
+ }
+ h+='<div class=row>'+btn(index?'工作练习':'生活练习','go(4,'+(1-index)+','+mode+',true)')+btn(mode===6?'进入自测':'回到迁移','go(4,'+index+','+(13-mode)+',true)')+'</div>'
+ let open=$('testScores')?.open
+ $('app').innerHTML=h
+ if(open&&$('testScores'))$('testScores').open=true
+ const a=$('app').querySelector('audio');if(a){a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=rate}
+}
+
 function linkedLesson(){
+ const r=location.hash.match(/^#review0([67])(-life)?$/);if(r)return [4,r[2]?1:0,+r[1]]
  const match=location.hash.match(/^#day(\d+)(-life)?$/i)
  if(match&&days[Number(match[1])-1])return [Number(match[1])-1,match[2]?1:0]
  if(['#checkout','#shopping'].includes(location.hash))return [0,1]
  if(location.hash==='#start1')return [0,0]
- return [dailyIndex(),0]
+ return defaultChoice()
 }
-;[day,index]=linkedLesson()
+;[day,index,mode=1]=linkedLesson()
 
 
 
@@ -426,8 +467,8 @@ function linkedLesson(){
 
 
 
-function landscape(i){
- const title=days[day][i][0][0],d=day%5
+function landscape(i,override){
+ const title=override||days[day][i][0][0],d=day%5
  const shirt=['#477c83','#537aa3','#487669','#685d9b','#37648a'][d]
  const cover=['#e36d51','#526d9c','#aa655b','#43847a','#e57543'][d]
  const plant='<path fill="#588a68" d="M108 59Q91 48 97 43Q105 42 108 54Q109 36 115 35Q121 40 111 55Q124 45 122 53Q119 58 108 59"/><path fill="#b06a4c" d="M102 58h14l-2 10h-10z"/>'
@@ -437,7 +478,7 @@ function landscape(i){
  const store='<rect x="38" y="14" width="69" height="54" rx="3" fill="#fff7e9"/><rect x="46" y="33" width="27" height="28" fill="#99c6cf"/><path fill="#487187" d="M79 33h20v35H79z"/><path stroke="#fff" stroke-width="2" d="M53 48l8-8m-5 14 11-11"/>'+Array.from({length:7},(_,k)=>'<path transform="translate('+(34+11*k)+' 0)" fill="'+(k%2?'#ffefd4':cover)+'" d="M0 22V16L3 8H12L11 22q-5 9-11 0"/>').join('')+plant+'<path d="M88 48v5" stroke="#fdc17b" stroke-width="3"/><path d="M16 46v-7a8 8 0 0 1 16 0v7" fill="none" stroke="#84472c" stroke-width="3"/><path fill="#f8a741" d="M9 43h29l4 25H5z"/><path fill="#ee7450" d="M29 50h19l2 18H27z"/><path fill="none" stroke="#fff2de" stroke-width="2" d="M33 55q6 15 11 0"/>'
  const meeting='<rect x="20" y="10" width="82" height="48" rx="5" fill="#fff8eb"/><path stroke="'+shirt+'" stroke-width="7" d="M32 46V35M45 46V25M58 46V18"/><circle cx="82" cy="33" r="11" fill="'+cover+'"/><path fill="#373546" d="M13 55h97l-6 7H20Z"/>'+plant
  const trip='<path fill="#fff" d="M6 27l30-6 18-18h9L52 20l20 1q12 4 0 7L49 30 63 46h-9L34 30H8Z"/><rect x="64" y="28" width="37" height="39" rx="7" fill="'+cover+'"/><path stroke="#39455b" stroke-width="3" fill="none" d="M76 28V16h13v12M73 34v25M92 34v25"/>'+plant
- const art={'买鞋':'<path fill="#fcfaf0" stroke="#407185" stroke-width="3" d="M14 30L36 38L54 17Q67 42 102 46Q116 49 110 61H14Z"/><path stroke="#e67b4d" stroke-width="4" d="M15 54H107M55 26L46 36M66 35L58 44"/>','退货':'<path fill="#cd8c4f" d="M20 20H92V66H20Z"/><path stroke="white" stroke-width="8" d="M56 20V42"/><path fill="none" stroke="#345c68" stroke-width="5" d="M100 52Q120 9 63 10L73 2M63 10L75 18"/>',
+ const art={'求助':'<rect x="29" y="10" width="66" height="57" rx="7" fill="#fffbef"/><rect x="46" y="5" width="31" height="11" rx="4" fill="#466977"/><path stroke="#84ac91" stroke-width="4" fill="none" d="M38 27l4 4 7-8m-11 17 4 4 7-8"/><path stroke="#456d85" stroke-width="4" d="M54 28h30M54 41h23"/><circle cx="83" cy="47" r="14" fill="#fff4dc" stroke="#ed8254" stroke-width="5"/><path stroke="#395769" stroke-width="6" d="M94 57l12 11"/>','点餐':'<circle cx="62" cy="36" r="32" fill="#fff"/><circle cx="62" cy="36" r="25" fill="#f9e4c6"/><path fill="#e67f4d" d="M42 38q13-26 32-7l9-9v20l-9-6Q56 55 42 38"/><path stroke="#446775" stroke-width="4" fill="none" d="M17 7v56M11 7v18q6 9 12 0V7M106 64V9q-10 6-7 29h7"/><circle cx="54" cy="32" r="2"/><path fill="#66916d" d="M53 50q10-10 18 1-10 11-18-1"/>','买鞋':'<path fill="#fcfaf0" stroke="#407185" stroke-width="3" d="M14 30L36 38L54 17Q67 42 102 46Q116 49 110 61H14Z"/><path stroke="#e67b4d" stroke-width="4" d="M15 54H107M55 26L46 36M66 35L58 44"/>','退货':'<path fill="#cd8c4f" d="M20 20H92V66H20Z"/><path stroke="white" stroke-width="8" d="M56 20V42"/><path fill="none" stroke="#345c68" stroke-width="5" d="M100 52Q120 9 63 10L73 2M63 10L75 18"/>',
  '咖啡':'<path d="M32 26h65v33Q96 68 78 68H51Q33 68 32 49Z" fill="#fff6e5"/><path d="M94 32q35-5 10 21l-10 1" fill="none" stroke="#ffefe1" stroke-width="7"/><ellipse cx="64" cy="27" rx="32" ry="8" fill="#f4d5aa"/><ellipse cx="64" cy="27" rx="28" ry="6" fill="#986044"/><path d="M65 31Q41 21 65 25Q88 21 65 31" fill="white"/><path d="M53 17Q43 10 54 4M72 18Q60 10 72 3" fill="none" stroke="white" stroke-width="3"/><path d="M34 40q14 15 49 19l-3 9H51Q33 65 34 40" fill="#efab6d"/>',
  '入住':'<rect x="29" y="10" width="64" height="59" rx="6" fill="#fff5df"/><path d="M24 17L61 1l37 16" fill="#395769"/><path d="M38 23h12v12H38zm18 0h12v12H56zm18 0h12v12H74zM53 46h18v23H53z" fill="#699aa4"/><path d="M33 40h57l5 7H28Z" fill="#fb9365"/><rect x="82" y="44" width="26" height="25" rx="6" fill="#e77853"/><path d="M89 44v-9h11v9M89 50v13m11-13v13" fill="none" stroke="#804732" stroke-width="3"/>',
  '安排':'<rect x="24" y="12" width="77" height="55" rx="9" fill="#fffcf4"/><path d="M24 27V18q0-8 9-8h59q9 0 9 8v9" fill="#dc714b"/><path d="M41 4v14m43-14v14" stroke="#41455b" stroke-width="5"/><circle cx="48" cy="40" r="8" fill="#427374"/><path fill="#427374" d="M34 60q14-24 28 0Z"/><circle cx="91" cy="49" r="19" fill="#384f66"/><path d="M91 36v13l9 5" fill="none" stroke="white" stroke-width="3"/>',
@@ -507,4 +548,4 @@ function speechDeck(id){
 }
 paintSky();window.addEventListener('pageshow',paintSky);document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintSky();stats()}})
 initPlus();stats();render()
-window.addEventListener('hashchange',()=>go(...linkedLesson(),1,true))
+window.addEventListener('hashchange',()=>{const [d,i,m=1]=linkedLesson();go(d,i,m,true)})
