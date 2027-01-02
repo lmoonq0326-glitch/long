@@ -22,7 +22,7 @@ function preloadExamples(id=base()){
  let el=document.createElement('script')
  el.onload=()=>{delete pendingAudio[id];examplesAudio[id]?resolve():reject()}
  el.onerror=()=>{delete pendingAudio[id];reject()}
- el.src='speak-'+id+'.js?v=21';document.head.appendChild(el)
+ el.src='speak-'+id+'.js?v=A1B2r1';document.head.appendChild(el)
  })
  return pendingAudio[id]
 }
@@ -102,7 +102,7 @@ function initDeck(){
  b.onclick=()=>{if(!a.paused)return a.pause();if(!a.src){$('mediaStatus').textContent='音频加载中，请稍后点播放';return}a.play().catch(()=>{if(a===$('audio')){a.style.display='block';$('deck').hidden=true;$('deck').style.display='none'}})}
  refresh();state()
 }
-function player(src,full=true){return `<aside><div class=deck id=deck><button id=playMain></button><div class=sound><input type=range id=wave step=0.01 aria-label="播放进度"><div><span id=elapsed></span><span id=duration></span></div></div></div><audio style="display:none" id=audio controls playsinline preload=metadata data-track="${src}"></audio><div id=mediaStatus class=muted aria-live=polite></div><div class=row><select id=speed aria-label="语速" onchange="rate=+this.value;sync()">${[.75,.9,1,1.1,1.25].map(v=>'<option value="'+v+'">'+v+'×</option>').join('')}</select>${full?'<button id=loop onclick="repeat=!repeat;sync()">循环播放</button>':''}${mode===0?'<button id=cn onclick="hide=!hide;sync()"></button>':''}</div></aside>`}
+function player(src,full=true){return `<aside><div class=deck id=deck><button id=playMain></button><div class=sound><input type=range id=wave step=0.01 aria-label="播放进度"><div><span id=elapsed></span><span id=duration></span></div></div></div><audio style="display:none" id=audio controls playsinline preload=metadata data-track="${src}"></audio><small style="display:block;color:#43552c;margin:4px 0">英音 · A1 女声 / B2 男声</small><div id=mediaStatus class=muted aria-live=polite></div><div class=row><select id=speed aria-label="语速" onchange="rate=+this.value;sync()">${[.75,.9,1,1.1,1.25].map(v=>'<option value="'+v+'">'+v+'×</option>').join('')}</select>${full?'<button id=loop onclick="repeat=!repeat;sync()">循环播放</button>':''}${mode===0?'<button id=cn onclick="hide=!hide;sync()"></button>':''}</div></aside>`}
 function sync(){let a=$('audio');if(!a)return;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=rate;$('speed').value=rate;a.loop=mode!==2&&repeat;$('loop')?.classList.toggle('on',a.loop);$('app').classList.toggle('hide',mode===0&&hide);if($('cn'))$('cn').textContent=hide?'显示中文':'隐藏中文'}
 function render(){stopClip();if([0,4,5].includes(mode))preloadExamples().catch(()=>{});
  $('audio')?.pause();if(lastURL)URL.revokeObjectURL(lastURL);lastURL=null;$('app').className='';tabs()
@@ -159,7 +159,7 @@ function bundle(d){
  const script=document.createElement('script')
  script.onload=()=>{delete waiting[d];packs[d]?ok():fail()}
  script.onerror=()=>{delete waiting[d];fail()}
- script.src='sounds'+d+'.js?v=21';document.head.appendChild(script)
+ script.src='sounds'+d+'.js?v=A1B2r1';document.head.appendChild(script)
  })
 }
 function loadTrack(){
@@ -178,9 +178,9 @@ function loadTrack(){
  }
  function fallback(){
  if(a!==$('audio'))return
- if(deviceDay(d)){a.onerror=()=>speechDeck(id);a.src=id+'.mp3?v=21';a.load();sync();return}
+ 
  a.onerror=()=>{msg.innerHTML='录音加载失败 '+btn('重新加载','loadTrack()')}
- msg.textContent='';a.src=id+'.mp3?v=21';a.load();sync()
+ msg.textContent='';a.src=id+'.mp3?v=A1B2r1';a.load();sync()
  }
  if(packs[d])use()
  else{msg.textContent='正在载入本课录音…';bundle(d).then(use).catch(fallback)}
@@ -235,7 +235,7 @@ function say(i,j,b,d=day,source=base(),extra=false){
  function start(){
  if(token!==clipToken)return
  let code=extra?examplesAudio[source]?.[id]:packs[d]?.[id]
- clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=21')
+ clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=A1B2r1')
  clip.preservesPitch=true;clip.playbackRate=j===3?.75:rate;clip.loop=j===1
  clip.onended=()=>{if(j===2){gapTimer=setTimeout(()=>{if(token===clipToken)clip.play().catch(stopClip)},Math.max(2200,clip.duration*1200))}else stopClip()}
  clip.onerror=()=>{stopClip();b.textContent='重试'}
@@ -448,7 +448,7 @@ function landscape(i){
 function paintSky(){if($('cards').children.length)tabs()}
 
 function aHasAudio(){return !!$('audio')?.src&&!$('audio')?.error}
-function deviceDay(d){return d>=1&&d<=3}
+function deviceDay(d){return false}
 let speechJob=null
 function stopSpeech(){
  if(!speechJob)return
