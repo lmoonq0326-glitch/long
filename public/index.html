@@ -256,8 +256,8 @@ body:has(#stampMonth[open]){overflow:hidden}
 <div id="calSummary" aria-live="polite"></div></dialog><details id=more><summary>生词 · 错题 · 统计与备份</summary><div id=tools class=flex><button onclick="drawer('words')">生词本</button><button onclick="drawer('errors')">错题本</button><button onclick="drawer('report')">学习统计</button></div></details><div id=draw hidden></div><div id=queue></div><div id=panel><nav id=cards></nav><div id=archive></div><nav id=modes></nav><main id=app></main></div>
 <details class="plan" id="annual">
 <summary><div class="routeHead"><div><span class="routeTag">SPEAKING　/　01 — 12</span><strong>2027 英语学习计划</strong><div id="routeNow"></div></div><svg viewBox="0 0 130 94" aria-hidden="true"><circle cx="90" cy="27" r="18" fill="#ffad65"/><path fill="#a7d7ee" d="M0 86Q24 15 71 57T130 31V94H0"/><path fill="#8eb49a" d="M0 64Q42 83 77 62T130 63V94H0"/><path fill="#446f68" d="M0 91Q36 64 79 81T130 74V94H0"/><path d="M19 55Q77 55 41 26T87 18" fill="none" stroke="#70422c" stroke-dasharray="3 4" stroke-width="1.5"/><path fill="#34485c" d="M83 16L120 5 97 33 94 22Z"/><path fill="#fff" d="M94 22l26-17-23 20Z"/></svg></div><div class="routeFoot"><span id="routeCount"></span><b></b></div></summary>
-<div class="routeBody"><div class="routeMonths" id="routeTabs"></div><div id="routeDetail" aria-live="polite"></div><div class="rhythm"><b>每周怎么练</b><p>周一至周五　先盲听，再演 A，最后换个场景说一句。</p><p>周六　复用旧句，换对象或换目的。<br>周日　遮住英文，完成一段对话。</p><small>1 月 2–3 日有新课。从下周开始周末复习。</small></div></div></details><p class=muted>学习记录和草稿仅存在当前浏览器。清除网站数据或切换设备后不会自动同步。</p>
-<div id=finishDay aria-live=polite></div><script src="course.js?v=20270104c"></script><script src="quiz.js?v=20270104c"></script><script src="practice.js?v=A1B2r1"></script><script>
+<div class="routeBody"><div class="routeMonths" id="routeTabs"></div><div id="routeDetail" aria-live="polite"></div><details style="padding:12px;line-height:1.9"><summary>1 月学习日程</summary><p>1月1–5日依次为初识新同事/服装购物、介绍职责/买鞋比较、了解安排/退换商品、邀请参会/咖啡点单、协调会议时间/咖啡个性化需求</p><p>8–12日为确认地点材料/餐厅预约、会前准备/点餐、请人帮忙/推荐菜品、询问进度/加菜与特殊要求、确认期限/结账</p><p>15–19日为招聘需求/酒店入住、岗位要求/设施、招聘人数/客房服务、面试时间/房间问题、确认面试/退房寄存</p><p>22–26日为会议开场/问路、议题/地铁票、征询意见/乘车方向、表达观点/打车、会议结论/费用支付</p><p>每5天新课后第6天综合迁移第7天脱稿自测，复习不新增编号</p><p>29–31日依次工作综合、生活综合、月测和下月计划</p></details><div class="rhythm"><b>5 天新课 + 2 天复习</b><p>第 1–5 天　先盲听，再演 A，最后换个场景说一句。</p><p>第 6 天　复用旧句，换对象或换目的。<br>第 7 天　遮住英文，完成一段对话。</p><small>1 月 6 日综合迁移，7 日脱稿自测。</small></div></div></details><p class=muted>学习记录和草稿仅存在当前浏览器。清除网站数据或切换设备后不会自动同步。</p>
+<div id=finishDay aria-live=polite></div><script src="course.js?v=six27a"></script><script src="quiz.js?v=six27a"></script><script src="practice.js?v=six27a"></script><script>
 (()=>{
  const modal=$('stampMonth'), ms=86400000
  let offset=0
@@ -275,7 +275,7 @@ body:has(#stampMonth[open]){overflow:hidden}
  new MutationObserver(syncChip).observe($('stats'),{childList:true})
  syncChip()
  const stages=[
- ['短句接话','4 轮','#ffe9d7','把问题问清楚','先问需求，听到变化后再提一个办法。',["提问与确认 / 购物、咖啡、餐厅","协调时间与求助 / 酒店、交通、问路","解释流程与原因 / 机场、乘机、入境"],'计划招两人，只批了一个名额。约时间讨论，说明风险，给出建议。'],
+ ['短句接话','6 轮','#ffe9d7','把问题问清楚','先问需求，听到变化后再提一个办法。',["初识、招聘与会议 / 购物、餐饮、酒店与交通","协调时间与求助 / 酒店、交通、问路","解释流程与原因 / 机场、乘机、入境"],'认识新同事，介绍自己的工作，邀请对方参加会议并确认时间。'],
  ['解释协商','2 分钟','#dbedf9','说出原因和备选方案','先讲限制，再提出两种选择，确认对方更倾向哪一种。',["表达意见与异议 / 退换、投诉","解决问题 / 租车与自驾","招聘与绩效反馈 / 就医、药店"],'同事无法按时到场。解释影响，商定替代安排。'],
  ['主持讨论','3 分钟','#e6efcb','让讨论有结果','说明目标，邀请补充，遇到分歧时把话题带回待定事项。',["主持会议 / 差旅与接待","分析数据与汇报 / 租房与社区","谈判与资源协调 / 银行与支付"],'预算临时变化。请两方给意见，明确谁在何时跟进。'],
  ['连续交流','5 分钟','#eee6fa','从容切换工作和生活场景','主动追问，复述对方的意思，用自己的话结束对话。',["介绍机构与接待外宾 / 社交与爱好","即兴发言与决策 / 突发情况","年度总结与综合会议 / 脱稿实战"],'落地后得知会议提前，协调接送、联系同事并重排议程。']
@@ -285,7 +285,7 @@ body:has(#stampMonth[open]){overflow:hidden}
    $('routeNow').textContent=(month+1)+' 月 · '+stages[Math.floor(month/3)][0]+' · '+stages[Math.floor(month/3)][1]
    $('routeTabs').innerHTML=stages.map((a,j)=>'<button aria-pressed="'+(q===j)+'" data-stage="'+j+'">'+a[0]+'<span>'+(j*3+1)+'–'+(j*3+3)+' 月</span></button>').join('')
    $('routeDetail').style.setProperty('--wash',s[2])
-   $('routeDetail').innerHTML='<h3>'+s[3]+'</h3><p>'+s[4]+'</p>'+s[5].map((task,i)=>'<div class="monthTask '+(month===q*3+i?'active':'')+'"><b>'+(q*3+i+1)+'月</b><div>'+task+'<small>'+((month===q*3+i)?'本月 · ':'')+'工作 + 生活</small></div></div>').join('')+(q===0?'<div class="case"><b>一月 · 从招聘需求到汇报建议</b><div>'+['定要求','约时间','谈预算','提建议'].map((v,j)=>'<a href="#day0'+(j+1)+'"><small>0'+(j+1)+'</small>'+v+'</a>').join('')+'</div></div>':'')+'<div class="testTask"><b>脱稿自测 · '+s[1]+'</b><p>'+s[6]+'</p></div><div class="mix"><b>全年工作课 · 目标占比</b><div></div>日常沟通 30%　会议表达 25%　人力资源 25%<br>数据汇报 10%　国际交流 10%</div>'
+   $('routeDetail').innerHTML='<h3>'+s[3]+'</h3><p>'+s[4]+'</p>'+s[5].map((task,i)=>'<div class="monthTask '+(month===q*3+i?'active':'')+'"><b>'+(q*3+i+1)+'月</b><div>'+task+'<small>'+((month===q*3+i)?'本月 · ':'')+'工作 + 生活</small></div></div>').join('')+(q===0?'<div class="case"><b>一月 · 从认识同事到邀请参会</b><div>'+['初识','职责','安排','邀约'].map((v,j)=>'<a href="#day0'+(j+1)+'"><small>0'+(j+1)+'</small>'+v+'</a>').join('')+'</div></div>':'')+'<div class="testTask"><b>脱稿自测 · '+s[1]+'</b><p>'+s[6]+'</p></div><div class="mix"><b>全年工作课 · 目标占比</b><div></div>日常沟通 30%　会议表达 25%　人力资源 25%<br>数据汇报 10%　国际交流 10%</div>'
  }
  $('routeDetail').onclick=e=>{const a=e.target.closest('.case a');if(!a)return;e.preventDefault();a.closest('details').open=false;history.replaceState(null,'',a.hash);go(+a.hash.slice(4)-1,0,1)}
  $('routeTabs').onclick=e=>{const tab=e.target.closest('button');if(tab)yearPlan(+tab.dataset.stage)}
@@ -306,7 +306,7 @@ body:has(#stampMonth[open]){overflow:hidden}
  function drawMonth(){
    const now=today(), mark=stamps(), date=new Date(Math.max(first,now)*ms)
    const latest=dailyIndex()
-   $('currentLesson').textContent=(mark[now]?'今日已打卡':!courseAt.has(now)?'周末复习':'今日待学')+' · '+(day===latest?days[latest].map(c=>c[0][0]).join(' / '):labelDay(latest))
+   $('currentLesson').textContent=(mark[now]?'今日已打卡':!courseAt.has(now)?'复习或待更新':'今日待学')+' · '+(day===latest?days[latest].map(c=>c[0][0]).join(' / '):labelDay(latest))
    $('lessonRow').classList.toggle('lessonDone',!!mark[now])
    $('currentLesson').title=days[latest].map(c=>c[0][0]).join(' · ')
    date.setUTCDate(1)

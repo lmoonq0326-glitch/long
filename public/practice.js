@@ -4,7 +4,7 @@ let db={levels:{},history:{},draft:{},passed:{}}
 function warn(){$('notice').textContent='浏览器无法保存，当前进度可能在关闭页面后丢失。'}
 try{Object.assign(db,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
-const lessonDates=days.map((_,i)=>Date.UTC(2027,0,1)/86400000+i+2*Math.floor(Math.max(0,i-3)/5))
+const lessonDates=days.map((_,i)=>Date.UTC(2027,0,1)/86400000+i+2*Math.floor(i/5))
 const dailyIndex=()=>Math.max(0,lessonDates.findLastIndex(n=>n<=today()))
 let day=dailyIndex(),index=0,mode=1,line=0,copy=true,ex=false,rate=1.1,repeat=false,hide=false,round=0,queue=false
 const cid=()=>day+'-'+index,card=()=>days[day][index],sentence=()=>card()[line+1],base=()=> 'Day'+pad(day+1)+'-'+pad(index+1),modes=['精读跟读','盲听','角色扮演','中译英','迁移拓展','抄写默写'],levels=['未掌握','基本掌握','熟练掌握'],gaps=[1,3,7,14,30]
@@ -12,8 +12,8 @@ const labelDay=d=>'Day '+pad(d+1)
 const mainIds=d=>[0,1]
 const travel=(d,i)=>i===1
 const currentIds=()=>mainIds(day)
-const scenes=[["在酒店询问是否必须交押金。","Do we need to leave a deposit?","委婉向负责人建议放宽年限。","Would you be open to considering someone with less experience?","对方担心新人操作不熟，建议安排实操。","Could we ask them to do a practical test?","确认哪项技能可以上岗后再学。","Which skills could we teach them on the job?","换一种问法确认学历是否硬性要求。","Is a degree a must for this role?"],["餐厅账单好像多算了一杯茶。","I don't think we ordered a second pot of tea.","请收银员帮忙核对会员价。","Could you check whether the members' price has come up, please?","店员说优惠昨天结束了，请他核对仍挂着的标牌。","Would you mind checking the sign? It's still up.","帮朋友买礼物，想要不显示价格的小票。","Could I have a gift receipt for this, please?","换个说法询问屏幕上的价格是否已打折。","Is that the price before or after the discount?"],["请同事一起看报价，预计十分钟。","Could we find ten minutes to discuss the quote?","礼貌地请负责人一起审阅招聘启事。","Would you have time to look over the advert with me?","对方说没空，改问周四。","No worries. Would Thursday suit you better?","争取几分钟定下截止日期。","Can we set aside a few minutes to agree on a deadline?","不提时长，请对方挑时间讨论草稿。","When would be a good time to talk through the draft?"],["在餐厅点一份酱汁分开放的沙拉。","Could I have the dressing on the side, please?","帮同事点一杯低咖啡因的美式。","Could you make hers a decaf Americano?","没有豆奶了，改喝不加奶的茶。","In that case, I'll have a black tea, please.","想要咖啡不那么浓。","Could you make that with just one shot?","换个自然的开头，点外带小拿铁。","I'll have a small latte to go, please."],["确认是否还打算坐早班火车。","Are we still planning to take the early train?","请财务确认预算是否仍涵盖两个岗位。","Could you confirm whether both posts are still in the budget?","对方说只能招一人，追问优先招哪个岗位。","In that case, which role should we fill first?","确认是否还需要订会议室。","Do we still need to book a meeting room?","换个说法确认招聘人数。","Is the plan still to recruit two people?"],["在火车上想坐安静车厢。","Is there a seat in the quiet coach?","为同事订两间相邻的房间。","Could you put my colleagues in adjoining rooms?","只能临街，问有没有高楼层。","Do you have anything on a higher floor?","房间没好，想先寄存行李。","Could I leave my bags here until the room's ready?","换个说法，强调自己睡眠浅。","I'm a light sleeper. Is there somewhere quieter?"],["想听听朋友对旅行计划的意见。","Can I run our travel plans past you?","客气地请负责人点评方案。","Would you mind giving me your thoughts on my proposal?","对方没空听，改为发一份简短摘要。","Of course. I'll send you a short summary instead.","汇报前想核对几个数字。","Can I check a couple of figures with you?","换个说法请同事评价你的提议。","Could I get your take on what I'm proposing?"],["进博物馆之前问背包能否带进去。","Can I take my rucksack inside?","替同行者问能否把外套带上飞机。","Could my friend keep her coat with her?","小包也放不下电脑，请对方稍等。","Could you give me a moment to rearrange my things?","需要转机，确认包能否直挂。","Will my bag go straight through to Edinburgh?","不说 on board，改问包能否随身留着。","Is it all right if I keep this bag with me?"]]
-const roles=[["人事负责人","研究组负责人"],["顾客","收银员"],["人事负责人","实验室负责人"],["顾客","咖啡师"],["人事负责人","实验室负责人"],["住客","酒店前台"],["人事负责人","实验室负责人"],["旅客","登机口工作人员"]]
+const scenes=[["在活动中表示之前没聊过","I don't think we've spoken before.","向前辈礼貌确认是否见过","Have we met at one of these events before?","对方提醒你曾经见过，接话","Oh, of course! We met in June.","请同事介绍你认识团队","Could you introduce me to the team?","换个方式主动介绍自己","Hi, I'm Emma. I work upstairs."],["寻找生日礼物","I'm looking for a birthday present.","请店员帮忙找一件得体的外套","Could you help me find a smart jacket?","米色没货，改试灰色","That's fine. Could I try the grey one?","想试穿后再决定","Could I try this on before I decide?","换个说法描述上班穿的薄衣服","I'd like something light to wear to work."],["询问酒店还有什么服务","What else does the hotel offer?","礼貌请负责人介绍职责","Could you tell me a bit about your role?","对方不负责培训，问该找谁","Who should I speak to about training, then?","询问要带什么","Is there anything I need to bring?","换种方式询问团队还负责什么","What else is your team responsible for?"],["想找安静的学习地点","I'm looking for a quiet place to study.","请店员推荐适合长时间走路的鞋","Could you recommend a pair for long walks?","门店缺货，问能否代订","Could you order them for me, then?","确认有没有黑色","Do you have these in black?","换种方式描述能穿一整天的鞋","I need shoes I can wear all day."],["请服务员抽空核对账单","Have you got a minute to check the bill?","礼貌询问领导现在能否聊聊","Would now be a good time to talk?","对方没空，提出稍后再来","No problem. Shall I come back later?","请对方核对预订","Could you check my booking for me?","换个说法问能否简短聊聊","Can we have a quick word?"],["想修改预订","I'd like to change my booking, please.","礼貌请店员帮忙退货","Could you help me with a return?","不能退款，改问能否开购物抵用凭证","Could I have a credit note, then?","想换另一款","Can I exchange these for a different style?","换个说法询问能否退货退款","Can I bring these back for a refund?"],["邀请朋友周五吃晚饭","Could you join us for dinner on Friday?","礼貌请领导明天抽出十分钟","Would you be able to spare ten minutes tomorrow?","对方周五没空，改问周一","Would Monday suit you better?","邀请对方周五主持会议","Could you chair the meeting on Friday?","换个说法约周五简短聊聊","Are you free for a quick chat on Friday?"],["要一个靠窗座位","Could I have a window seat, please?","请店员把自己那杯做成小杯","Could you make mine a small one, please?","拿铁没了，改点馥芮白","A flat white would be lovely, thanks.","想要收据","Could I have a receipt, please?","换个说法点拿铁","I'd like a latte, please."]]
+const roles=[["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","店员"],["艾玛 · 人事同事","詹姆斯 · 新同事"],["顾客","咖啡师"]]
 let variation=0
 const examplesAudio={},pendingAudio={}
 function preloadExamples(id=base()){
@@ -22,7 +22,7 @@ function preloadExamples(id=base()){
  let el=document.createElement('script')
  el.onload=()=>{delete pendingAudio[id];examplesAudio[id]?resolve():reject()}
  el.onerror=()=>{delete pendingAudio[id];reject()}
- el.src='speak-'+id+'.js?v=A1B2r1';document.head.appendChild(el)
+ el.src='speak-'+id+'.js?v=six27a';document.head.appendChild(el)
  })
  return pendingAudio[id]
 }
@@ -37,7 +37,7 @@ let compareMode=false;function transferUI(){
  let task=cards?cards[variation*2]:y,ref=cards?cards[variation*2+1]:x
  let tabs='<div id=transfer><div class=choose>'+btn('情境迁移','compareMode=false;render()',!compareMode)+btn('逐句拓展','compareMode=true;render()',compareMode)+'</div>'
  if(compareMode)return tabs+'<h3>对照学 · 同一句式怎么变</h3>'+pager()+'<div class=original><small>原对话</small><div>'+e+'</div><div>'+c+'</div></div><div class=pair><small>拓展句</small><strong lang=en-GB>'+x+'</strong><div>'+y+'</div></div>'+moreButtons(line+3)+btn('默写拓展句','writeAt(line,false,true)')+'</div>'
- return tabs+'<h3>自己说 · 换个场景怎么接</h3><p class=muted>选一道挑战，先开口，再看参考。</p><div class=flex>'+['换场景','换对象','接着说','换目的','换说法'].slice(0,n).map((t,i)=>btn(t,'variation='+i+';render()',variation===i)).join('')+'</div><div class="box trial">'+task+'</div>'+spokenRef(ref,cards?[0,1,2,11,12][variation]:line+3)+'</div>'
+ return tabs+'<h3>自己说 · 换个场景怎么接</h3><p class=muted>选一道挑战，先开口，再看参考。</p><div class=flex>'+['换场景','换对象','接着说','换目的','换说法'].slice(0,n).map((t,i)=>btn(t,'variation='+i+';render()',variation===i)).join('')+'</div><div class="box trial">'+task+'</div>'+spokenRef(ref,cards?[0,1,2,15,16][variation]:line+3)+'</div>'
 }
 function due(){return Object.keys(db.levels).filter(k=>db.levels[k].next<=today()).sort((a,b)=>db.levels[a].next-db.levels[b].next)}
 function stamps(){
@@ -83,8 +83,8 @@ function tabs(){
 }
 function go(d,i,m,stay=false){compareMode=false;dictating=false;quizOpen=false;day=d;index=i;variation=(today()+day+i)%(mainIds(d).includes(i)?5:3);mode=m;line=round=0;ex=false;render();if(!stay)$('panel').scrollIntoView()}
 function switchMode(m){compareMode=false;dictating=false;quizOpen=false;mode=m;round=line=0;ex=false;render()}
-function step(n){line=(n+8)%8;render();}
-function pager(){return '<div class=row>'+btn('上一句','step(line-1)')+'<b>'+(line+1)+' / 8 · '+(line%2?'B':'A')+'</b>'+btn('下一句','step(line+1)')+'</div>'}
+function step(n){line=(n+12)%12;render();}
+function pager(){return '<div class=row>'+btn('上一句','step(line-1)')+'<b>'+(line+1)+' / 12 · '+(line%2?'B':'A')+'</b>'+btn('下一句','step(line+1)')+'</div>'}
 function icon(path){return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
 function initDeck(){
  const a=$('audio');if(!a)return
@@ -106,13 +106,13 @@ function player(src,full=true){return `<aside><div class=deck id=deck><button id
 function sync(){let a=$('audio');if(!a)return;a.preservesPitch=true;a.defaultPlaybackRate=a.playbackRate=rate;$('speed').value=rate;a.loop=mode!==2&&repeat;$('loop')?.classList.toggle('on',a.loop);$('app').classList.toggle('hide',mode===0&&hide);if($('cn'))$('cn').textContent=hide?'显示中文':'隐藏中文'}
 function render(){stopClip();if([0,4,5].includes(mode))preloadExamples().catch(()=>{});
  $('audio')?.pause();if(lastURL)URL.revokeObjectURL(lastURL);lastURL=null;$('app').className='';tabs()
- let [[tab,title,tip,ipa,stress,words,task],...lines]=card(),[e,c,x,y]=sentence()
+ let [[tab,title,tip,ipa,stress,words,task],...lines]=card(),focus=[0,0,4,0,0,0,0,0][day*2+index]||0,[e,c,x,y]=sentence()
  let order=currentIds().indexOf(index)+1;let out=mode===1?'<b>盲听 · '+(order?'第 '+order+' 组':'往期素材')+'</b>':'<b>'+(order?'0'+order:'往期')+'　'+(travel(day,index)?'旅游':'工作')+' · '+title+'</b>'
  const people=roles[day*2+index]
  if(people&&mode<4)out+='<p class=muted>A · '+people[0]+'　 B · '+people[1]+'</p>'
 
 
- if(mode===0)out+=`<h2>${lines[0][0]}</h2><em>${lines[0][1]}</em><details><summary>英音发音练习</summary>/${ipa}/<p>${stress}</p></details>${player(base())}<div class=box><b>换个场景说</b><p>${lines[0][2]}</p><em>${lines[0][3]}</em>${moreButtons(3)}</div><b>四轮对话</b><section>${lines.map(([a,b,u,v],i)=>'<article><i>'+('AB'[i%2])+'</i><details><summary>'+a+'<em>'+b+'</em></summary><div class=box>'+u+'<em>'+v+'</em>'+moreButtons(i+3)+'</div>'+btn('练这句拼写','writeAt('+i+')')+'</details>'+clipButtons(i)+'</article>').join('')}</section><div class=tip><b>问答要点</b><p>${tip}</p></div><div class=box><b>重点词组</b><p>${wordButtons()}</p></div><b>脱稿挑战</b><p>${task}</p>`
+ if(mode===0)out+=`<h2>${lines[focus][0]}</h2><em>${lines[focus][1]}</em><details><summary>英音发音练习</summary>/${ipa}/<p>${stress}</p></details>${player(base())}<div class=box><b>换个场景说</b><p>${lines[focus][2]}</p><em>${lines[focus][3]}</em>${moreButtons(focus+3)}</div><b>六轮对话 · ★ 重点练三句</b><section>${lines.map(([a,b,u,v],i)=>'<article><i>'+('AB'[i%2])+'</i><details><summary>'+([0,4,8].includes(i)?'★ ':'')+a+'<em>'+b+'</em></summary><div class=box>'+u+'<em>'+v+'</em>'+moreButtons(i+3)+'</div>'+btn('练这句拼写','writeAt('+i+')')+'</details>'+clipButtons(i)+'</article>').join('')}</section><div class=tip><b>问答要点</b><p>${tip}</p></div><div class=box><b>重点词组</b><p>${wordButtons()}</p></div><b>脱稿挑战</b><p>${task}</p>`
  if(mode===1)out+='<h3>先听一遍，抓住三个信息</h3><span class=muted>谁在说话？有什么问题？怎么解决？</span>'+player(base())+quizUI()+btn('进入精读跟读 →','switchMode(0)',true)
  if(mode===2)out+=roleUI(lines)
  if(mode===3)out+='<h3>看中文，先自己说英文</h3>'+pager()+'<div class=box>'+c+'</div>'+reveal(e)+btn('默写这句','writeAt(line,false)')
@@ -159,7 +159,7 @@ function bundle(d){
  const script=document.createElement('script')
  script.onload=()=>{delete waiting[d];packs[d]?ok():fail()}
  script.onerror=()=>{delete waiting[d];fail()}
- script.src='sounds'+d+'.js?v=A1B2r1';document.head.appendChild(script)
+ script.src='sounds'+d+'.js?v=six27a';document.head.appendChild(script)
  })
 }
 function loadTrack(){
@@ -180,7 +180,7 @@ function loadTrack(){
  if(a!==$('audio'))return
  
  a.onerror=()=>{msg.innerHTML='录音加载失败 '+btn('重新加载','loadTrack()')}
- msg.textContent='';a.src=id+'.mp3?v=A1B2r1';a.load();sync()
+ msg.textContent='';a.src=id+'.mp3?v=six27a';a.load();sync()
  }
  if(packs[d])use()
  else{msg.textContent='正在载入本课录音…';bundle(d).then(use).catch(fallback)}
@@ -235,7 +235,7 @@ function say(i,j,b,d=day,source=base(),extra=false){
  function start(){
  if(token!==clipToken)return
  let code=extra?examplesAudio[source]?.[id]:packs[d]?.[id]
- clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=A1B2r1')
+ clip=new Audio(code?'data:audio/mpeg;base64,'+code:id+'.mp3?v=six27a')
  clip.preservesPitch=true;clip.playbackRate=j===3?.75:rate;clip.loop=j===1
  clip.onended=()=>{if(j===2){gapTimer=setTimeout(()=>{if(token===clipToken)clip.play().catch(stopClip)},Math.max(2200,clip.duration*1200))}else stopClip()}
  clip.onerror=()=>{stopClip();b.textContent='重试'}
@@ -248,7 +248,7 @@ function roleUI(lines){
  let cue=hint===0?me[1]:hint===1?tokens(me[0]).filter(w=>w.length>3).slice(0,3).join(' · ')||tokens(me[0])[0]:'结合对话自由接话'
  let mine='<div class=box><b>'+('AB'[role])+'　轮到你</b><p>'+cue+'</p>'+reveal(me[0],'查看参考回答')+clipButtons(i+role)+'</div>'
  let theirs='<div id=answer '+(role?'':'hidden')+'>'+player(base()+'-'+('BA'[role])+(round+1),false)+reveal(other[0]+'<br>'+other[1],'查看对方台词')+'</div>'
- return '<h3>你演 '+('AB'[role])+'　·　第 '+(round+1)+' / 4 轮</h3><div class=flex>'+btn('我演 A','setRole(0)',!role)+btn('我演 B','setRole(1)',!!role)+btn('随机','setRole(Math.floor(Math.random()*2))')+'</div><p><select class=wide aria-label="角色提示" onchange="hint=+this.value;render()">'+['中文提示','关键词提示','自由对话'].map((x,i)=>'<option value="'+i+'" '+(i===hint?'selected':'')+'>'+x+'</option>').join('')+'</select></p><small>'+card()[0][6]+'</small>'+(role?btn('▶ 先听 A 提问','reply()',true)+theirs+mine:mine+btn('我说完了，听 B 回答','reply()',true)+theirs)+'<div class=row>'+btn('上一轮','round=Math.max(0,round-1);render()')+btn(round===3?'再练一遍':'下一轮 →','round=(round+1)%4;render()')+'</div>'
+ return '<h3>你演 '+('AB'[role])+'　·　第 '+(round+1)+' / 6 轮</h3><div class=flex>'+btn('我演 A','setRole(0)',!role)+btn('我演 B','setRole(1)',!!role)+btn('随机','setRole(Math.floor(Math.random()*2))')+'</div><p><select class=wide aria-label="角色提示" onchange="hint=+this.value;render()">'+['中文提示','关键词提示','自由对话'].map((x,i)=>'<option value="'+i+'" '+(i===hint?'selected':'')+'>'+x+'</option>').join('')+'</select></p><small>'+card()[0][6]+'</small>'+(role?btn('▶ 先听 A 提问','reply()',true)+theirs+mine:mine+btn('我说完了，听 B 回答','reply()',true)+theirs)+'<div class=row>'+btn('上一轮','round=Math.max(0,round-1);render()')+btn(round===5?'再练一遍':'下一轮 →','round=(round+1)%6;render()')+'</div>'
 }
 function setRole(r){role=r;round=0;render()}
 function wordButtons(){return vocab().map((w,i)=>'<div class="row wordrow"><span>'+w+'</span>'+btn(db.words[cid()+'.'+i]?'已收藏':'＋ 收藏','star('+i+',this)')+'</div>').join('')}
@@ -340,7 +340,7 @@ async function restoreFile(input){
  let {type,db:d}=JSON.parse(await f.text())
  if(type!=='pear-v1')throw Error()
  let clean={},num=x=>Number.isSafeInteger(x)&&x>=0&&x<1e9
- for(let [field,pattern] of Object.entries({levels:/^\d+-\d+$/,history:/^\d+$/,passed:/^\d+-\d+\.[0-7]\.[01]$/,draft:/^\d+-\d+\.[0-7]\.[01]\.[012]$/,words:/^\d+-\d+\.[0-2]$/,mistakes:/^(q\d+-\d+|s\d+-\d+\.[0-7]\.[01])$/,journal:/^\d+$/,answers:/^\d+-\d+$/})){
+ for(let [field,pattern] of Object.entries({levels:/^\d+-\d+$/,history:/^\d+$/,passed:/^\d+-\d+\.(?:[0-9]|1[01])\.[01]$/,draft:/^\d+-\d+\.(?:[0-9]|1[01])\.[01]\.[012]$/,words:/^\d+-\d+\.[0-2]$/,mistakes:/^(q\d+-\d+|s\d+-\d+\.(?:[0-9]|1[01])\.[01])$/,journal:/^\d+$/,answers:/^\d+-\d+$/})){
  let obj=d[field];if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error()
  for(let [k,v] of Object.entries(obj)){
  if(!pattern.test(k))throw Error()
@@ -437,13 +437,13 @@ function landscape(i){
  const store='<rect x="38" y="14" width="69" height="54" rx="3" fill="#fff7e9"/><rect x="46" y="33" width="27" height="28" fill="#99c6cf"/><path fill="#487187" d="M79 33h20v35H79z"/><path stroke="#fff" stroke-width="2" d="M53 48l8-8m-5 14 11-11"/>'+Array.from({length:7},(_,k)=>'<path transform="translate('+(34+11*k)+' 0)" fill="'+(k%2?'#ffefd4':cover)+'" d="M0 22V16L3 8H12L11 22q-5 9-11 0"/>').join('')+plant+'<path d="M88 48v5" stroke="#fdc17b" stroke-width="3"/><path d="M16 46v-7a8 8 0 0 1 16 0v7" fill="none" stroke="#84472c" stroke-width="3"/><path fill="#f8a741" d="M9 43h29l4 25H5z"/><path fill="#ee7450" d="M29 50h19l2 18H27z"/><path fill="none" stroke="#fff2de" stroke-width="2" d="M33 55q6 15 11 0"/>'
  const meeting='<rect x="20" y="10" width="82" height="48" rx="5" fill="#fff8eb"/><path stroke="'+shirt+'" stroke-width="7" d="M32 46V35M45 46V25M58 46V18"/><circle cx="82" cy="33" r="11" fill="'+cover+'"/><path fill="#373546" d="M13 55h97l-6 7H20Z"/>'+plant
  const trip='<path fill="#fff" d="M6 27l30-6 18-18h9L52 20l20 1q12 4 0 7L49 30 63 46h-9L34 30H8Z"/><rect x="64" y="28" width="37" height="39" rx="7" fill="'+cover+'"/><path stroke="#39455b" stroke-width="3" fill="none" d="M76 28V16h13v12M73 34v25M92 34v25"/>'+plant
- const art={
+ const art={'买鞋':'<path fill="#fcfaf0" stroke="#407185" stroke-width="3" d="M14 30L36 38L54 17Q67 42 102 46Q116 49 110 61H14Z"/><path stroke="#e67b4d" stroke-width="4" d="M15 54H107M55 26L46 36M66 35L58 44"/>','退货':'<path fill="#cd8c4f" d="M20 20H92V66H20Z"/><path stroke="white" stroke-width="8" d="M56 20V42"/><path fill="none" stroke="#345c68" stroke-width="5" d="M100 52Q120 9 63 10L73 2M63 10L75 18"/>',
  '咖啡':'<path d="M32 26h65v33Q96 68 78 68H51Q33 68 32 49Z" fill="#fff6e5"/><path d="M94 32q35-5 10 21l-10 1" fill="none" stroke="#ffefe1" stroke-width="7"/><ellipse cx="64" cy="27" rx="32" ry="8" fill="#f4d5aa"/><ellipse cx="64" cy="27" rx="28" ry="6" fill="#986044"/><path d="M65 31Q41 21 65 25Q88 21 65 31" fill="white"/><path d="M53 17Q43 10 54 4M72 18Q60 10 72 3" fill="none" stroke="white" stroke-width="3"/><path d="M34 40q14 15 49 19l-3 9H51Q33 65 34 40" fill="#efab6d"/>',
  '入住':'<rect x="29" y="10" width="64" height="59" rx="6" fill="#fff5df"/><path d="M24 17L61 1l37 16" fill="#395769"/><path d="M38 23h12v12H38zm18 0h12v12H56zm18 0h12v12H74zM53 46h18v23H53z" fill="#699aa4"/><path d="M33 40h57l5 7H28Z" fill="#fb9365"/><rect x="82" y="44" width="26" height="25" rx="6" fill="#e77853"/><path d="M89 44v-9h11v9M89 50v13m11-13v13" fill="none" stroke="#804732" stroke-width="3"/>',
- '约时间':'<rect x="24" y="12" width="77" height="55" rx="9" fill="#fffcf4"/><path d="M24 27V18q0-8 9-8h59q9 0 9 8v9" fill="#dc714b"/><path d="M41 4v14m43-14v14" stroke="#41455b" stroke-width="5"/><circle cx="48" cy="40" r="8" fill="#427374"/><path fill="#427374" d="M34 60q14-24 28 0Z"/><circle cx="91" cy="49" r="19" fill="#384f66"/><path d="M91 36v13l9 5" fill="none" stroke="white" stroke-width="3"/>',
- '预算':'<rect x="45" y="9" width="55" height="58" rx="5" fill="#fffcf0"/><rect x="58" y="4" width="28" height="10" rx="4" fill="#7b6254"/><path d="M56 24h33M56 34h33M56 44h33" stroke="#83aaa6" stroke-width="4"/><circle cx="38" cy="47" r="21" fill="#44666a"/><path d="M38 34v14l-10 5" fill="none" stroke="white" stroke-width="3"/><path d="M78 55l7 7 21-26" fill="none" stroke="#63852b" stroke-width="6"/>'
+ '安排':'<rect x="24" y="12" width="77" height="55" rx="9" fill="#fffcf4"/><path d="M24 27V18q0-8 9-8h59q9 0 9 8v9" fill="#dc714b"/><path d="M41 4v14m43-14v14" stroke="#41455b" stroke-width="5"/><circle cx="48" cy="40" r="8" fill="#427374"/><path fill="#427374" d="M34 60q14-24 28 0Z"/><circle cx="91" cy="49" r="19" fill="#384f66"/><path d="M91 36v13l9 5" fill="none" stroke="white" stroke-width="3"/>',
+ '职责':'<rect x="45" y="9" width="55" height="58" rx="5" fill="#fffcf0"/><rect x="58" y="4" width="28" height="10" rx="4" fill="#7b6254"/><path d="M56 24h33M56 34h33M56 44h33" stroke="#83aaa6" stroke-width="4"/><circle cx="38" cy="47" r="21" fill="#44666a"/><path d="M38 34v14l-10 5" fill="none" stroke="white" stroke-width="3"/><path d="M78 55l7 7 21-26" fill="none" stroke="#63852b" stroke-width="6"/>'
  }
- return '<svg class="scene" viewBox="0 0 124 72" aria-hidden="true"><ellipse cx="67" cy="68" rx="59" ry="3" fill="#3f324b" opacity=".1"/>'+(art[title]||(/购物|商店|买/.test(title)?store:/招聘|面试/.test(title)?interview:travel(day,i)?trip:meeting))+'</svg>'
+ return '<svg class="scene" viewBox="0 0 124 72" aria-hidden="true"><ellipse cx="67" cy="68" rx="59" ry="3" fill="#3f324b" opacity=".1"/>'+(art[title]||(/购物|商店|买/.test(title)?store:/招聘|面试|初识/.test(title)?interview:travel(day,i)?trip:meeting))+'</svg>'
 }
 function paintSky(){if($('cards').children.length)tabs()}
 
